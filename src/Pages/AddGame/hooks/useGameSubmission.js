@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { gameAPI } from '../../../services/api';
 
@@ -9,6 +9,14 @@ export const useGameSubmission = (options = {}) => {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
     const [success, setSuccess] = useState(false);
+    const mountedRef = useRef(false);
+
+    useEffect(() => {
+        mountedRef.current = true;
+        return () => {
+            mountedRef.current = false;
+        };
+    }, []);
 
     const submitGame = async (gameData) => {
         try {
@@ -20,6 +28,9 @@ export const useGameSubmission = (options = {}) => {
 
             // Navigate to home after successful submission
             setTimeout(() => {
+                if (!mountedRef.current) {
+                    return; // the user already left this page; don't pull them back
+                }
                 onBeforeRedirect?.();
                 navigate('/');
             }, 1500);

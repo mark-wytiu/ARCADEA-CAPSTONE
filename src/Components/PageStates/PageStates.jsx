@@ -5,7 +5,6 @@ export const PAGE_FEEDBACK_PAPER_SX = {
     p: 4,
     textAlign: 'center',
     borderRadius: 2,
-    backgroundColor: 'rgba(255, 255, 255, 0.95)',
     maxWidth: 520,
     width: '100%',
     mx: 'auto',

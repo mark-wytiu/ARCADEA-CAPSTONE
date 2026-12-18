@@ -1,14 +1,12 @@
-.page-display {
-    margin-top: 10rem;
-    margin-bottom: 1.5rem;
-    &-img {
-        width: min(640px, 100%);
-        height: 12rem;
-        margin: 1rem;
-        object-fit: contain;
-    }
-    &-title {
-        font-weight: 700;
-        font-size:3rem;
-    }
+@import '../../styles/theme/index';
+
+.page-display-img {
+    display: block;
+    width: 100%;
+    height: auto; // keeps the 16:9 box from the width/height attributes
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    padding: 1rem;
+    border-radius: $radius-md;
+    background: $surface-media-bg; // lighter plate so dark logos stay readable
 }

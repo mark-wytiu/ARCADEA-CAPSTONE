@@ -26,7 +26,6 @@ const StyledPaper = styled(Paper)(({ theme }) => ({
     padding: theme.spacing(4),
     borderRadius: theme.spacing(2),
     boxShadow: '0 8px 24px rgba(0, 0, 0, 0.12)',
-    backgroundColor: 'rgba(255, 255, 255, 0.95)',
 }));
 
 const FormTitle = styled(Typography)(({ theme }) => ({
@@ -111,7 +110,8 @@ function AddGame() {
                             handleChange={handleChange}
                         />
                         
-                        <FormActions loading={loading} />
+                        {/* Stay disabled after success so the redirect delay can't post a duplicate */}
+                        <FormActions loading={loading || success} />
                     </Grid>
                 </Box>
             </StyledPaper>

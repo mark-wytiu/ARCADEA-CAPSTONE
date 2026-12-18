@@ -1,4 +1,6 @@
-import { useParams } from 'react-router-dom';
+import { Link as RouterLink, useParams } from 'react-router-dom';
+import { Button } from '@mui/material';
+import ArrowBackIcon from '@mui/icons-material/ArrowBack';
 import GamePageDisplay from '../../Components/GamePageDisplay/GamePageDisplay';
 import GamePageDetails from '../../Components/GamePageDetails/GamePageDetails';
 import { useState, useEffect, useCallback } from "react";
@@ -74,8 +76,13 @@ function GamePage() {
 
     return (
         <div className='GamePage'>
-            <GamePageDisplay foundGame={selectedGame} />
-            <GamePageDetails foundGame={selectedGame} />
+            <Button component={RouterLink} to="/" startIcon={<ArrowBackIcon />} sx={{ mb: 2 }}>
+                Back to library
+            </Button>
+            <div className='GamePage__body'>
+                <GamePageDisplay foundGame={selectedGame} />
+                <GamePageDetails foundGame={selectedGame} />
+            </div>
         </div>
     );
 }

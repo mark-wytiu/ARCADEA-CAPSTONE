@@ -7,7 +7,7 @@ import Typography from '@mui/material/Typography';
 import Chip from '@mui/material/Chip';
 import Stack from '@mui/material/Stack';
 import Skeleton from '@mui/material/Skeleton';
-import { useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import gameImg from "../../Assets/1784571.png";
 import { gameAPI } from '../../services/api';
 import { getGameImageUrlCandidates } from '../../utils/imageSources';
@@ -17,7 +17,6 @@ import "./GameCard.scss";
 const prefetchedGameIds = new Set();
 
 const GameCard = React.memo(({ game }) => {
-    const navigate = useNavigate();
     const gameId = getGameId(game);
     const [imageLoaded, setImageLoaded] = useState(false);
     const imageCandidates = useMemo(
@@ -26,10 +25,6 @@ const GameCard = React.memo(({ game }) => {
     );
     const [imageIndex, setImageIndex] = useState(0);
     const imageSrc = imageCandidates[imageIndex] || gameImg;
-
-    const displayGamePage = (id) => {
-        navigate(`/game/${id}`);
-    };
 
     useEffect(() => {
         setImageIndex(0);
@@ -61,7 +56,8 @@ const GameCard = React.memo(({ game }) => {
     return (
         <Card
             className="game-card"
-            onClick={() => gameId && displayGamePage(gameId)}
+            // A real link: focusable, opens with Enter, supports open-in-new-tab
+            {...(gameId && { component: Link, to: `/game/${gameId}` })}
             onMouseEnter={prefetchGamePage}
             onFocus={prefetchGamePage}
             sx={{
@@ -71,6 +67,8 @@ const GameCard = React.memo(({ game }) => {
                 display: 'flex',
                 flexDirection: 'column',
                 overflow: 'hidden',
+                textDecoration: 'none',
+                '&:hover': { textDecoration: 'none' }, // beat the global a:hover underline
             }}
         >
             {!imageLoaded && (
@@ -96,9 +94,7 @@ const GameCard = React.memo(({ game }) => {
                 onLoad={handleImageLoad}
                 onError={handleImageError}
                 sx={{
-                    display: imageLoaded ? 'flex' : 'none',
                     objectFit: 'contain',
-                    backgroundColor: '#0d1421',
                     padding: '10px',
                 }}
             />

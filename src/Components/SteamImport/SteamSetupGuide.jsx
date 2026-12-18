@@ -184,7 +184,7 @@ function SteamSetupGuide({ open, onClose }) {
                             <Typography variant="body2" sx={{ mb: 2 }}>
                                 You can use either your Steam ID or your custom URL name.
                             </Typography>
-                            <Paper elevation={1} sx={{ p: 2, mb: 2, bgcolor: 'grey.50' }}>
+                            <Paper elevation={1} sx={{ p: 2, mb: 2, bgcolor: 'action.hover' }}>
                                 <Typography variant="body2" sx={{ fontFamily: 'monospace' }}>
                                     <strong>Profile URL examples:</strong><br />
                                     • https://steamcommunity.com/id/<strong>your_username</strong>/<br />
@@ -233,12 +233,12 @@ function SteamSetupGuide({ open, onClose }) {
                         <StepLabel>Configure ARCADEA</StepLabel>
                         <StepContent>
                             <Typography variant="body2" sx={{ mb: 2 }}>
-                                Add your Steam API key to your environment configuration.
+                                Add your Steam API key to the backend server's environment configuration (never the frontend's, which is public).
                             </Typography>
                             <Paper elevation={1} sx={{ p: 2, mb: 2, bgcolor: 'grey.900', color: 'white' }}>
                                 <Typography variant="body2" sx={{ fontFamily: 'monospace', fontSize: '0.85rem' }}>
-                                    # Add this to your .env file<br />
-                                    REACT_APP_STEAM_API_KEY=your_api_key_here
+                                    # Add this to the backend's .env file<br />
+                                    STEAM_API_KEY=your_api_key_here
                                 </Typography>
                             </Paper>
                             <Alert severity="success" sx={{ mt: 2 }}>
