@@ -31,6 +31,7 @@ const HeroSection = () => {
                         display: 'block',
                         margin: '0 auto',
                         width: 'min(88vw, 440px)',
+                        maxWidth: '100%', // 88vw is wider than the padded container on phones
                         height: 'auto',
                     }}
                 >
