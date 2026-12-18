@@ -55,7 +55,6 @@ export class RouteErrorBoundary extends React.Component {
                             width: '100%',
                             textAlign: 'center',
                             borderRadius: 2,
-                            backgroundColor: 'rgba(255, 255, 255, 0.95)',
                         }}
                     >
                         <Typography variant="h5" color="error" gutterBottom component="h1">

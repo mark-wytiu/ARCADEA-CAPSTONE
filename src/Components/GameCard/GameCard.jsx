@@ -95,7 +95,6 @@ const GameCard = React.memo(({ game }) => {
                 onError={handleImageError}
                 sx={{
                     objectFit: 'contain',
-                    backgroundColor: '#0d1421',
                     padding: '10px',
                 }}
             />

@@ -14,13 +14,18 @@ const GamePage = React.lazy(() => import("./Pages/GamePage/GamePage"));
 const AddGame = React.lazy(() => import("./Pages/AddGame/AddGame"));
 const NotFoundPage = React.lazy(() => import("./Pages/NotFoundPage/NotFoundPage"));
 
-// The SCSS forces dark surfaces, so MUI must use dark-mode text colors too (white text, light labels).
-// Primary/secondary keep MUI's light-mode defaults so buttons and chips look the same as before.
+// Single source of colors for MUI components; values mirror styles/theme/_tokens.scss.
 const theme = createTheme({
   palette: {
     mode: 'dark',
-    primary: { main: '#1976d2' },
-    secondary: { main: '#9c27b0' },
+    primary: { main: '#00d4ff' }, // $brand-primary (MUI puts dark text on it: white would be ~1.8:1)
+    secondary: { main: '#6c5ce7' }, // $brand-secondary-dark: white text passes AA, #8b5cf6 doesn't
+    background: { default: '#0a0a0a', paper: '#1a2332' }, // $bg-primary, opaque $surface-panel-bg
+    text: { secondary: '#b2bac2' }, // $text-tertiary
+  },
+  components: {
+    // Dark mode lightens raised panels with a white overlay, which turned dialogs grey.
+    MuiPaper: { styleOverrides: { root: { backgroundImage: 'none' } } },
   },
 });
 

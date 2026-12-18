@@ -52,7 +52,7 @@
   
   &.active {
     background: $gradient-accent !important;
-    color: white !important;
+    color: $neutral-900 !important; // white on the cyan end is ~1.8:1
     @include neon-glow($accent-purple);
   }
 }

@@ -70,7 +70,7 @@ $game-card-content-padding-x: spacing(2);
   height: var(--game-card-media-height);
   min-height: var(--game-card-media-height);
   max-height: var(--game-card-media-height);
-  background-color: $surface-media-bg;
+  background: $surface-media-bg;
   display: flex;
   align-items: center;
   justify-content: center;

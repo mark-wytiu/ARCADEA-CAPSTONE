@@ -3,11 +3,19 @@
 .GamePage {
     // Dark app surface: the global h1/h3 text is white, so a light background made it unreadable.
     @include app-surface-panel($radius: 20px);
-    min-height: 80vh; // grow with long descriptions instead of overflowing
-    max-width: 60rem; // full width on phones, capped on desktop
-    margin-top: 5.5rem;
-    margin-left: 1.5rem;
-    margin-right: 1.5rem;
-    margin-bottom: 1.5rem;
-    padding: 1rem;
+    max-width: min(60rem, 100% - 3rem); // centred on desktop, 1.5rem side gaps on phones
+    margin: 5.5rem auto 1.5rem;
+    padding: 1.5rem;
+
+    &__body {
+        display: grid;
+        grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); // art left, info right
+        gap: 2rem;
+        align-items: start;
+
+        @include mobile {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 1.5rem;
+        }
+    }
 }

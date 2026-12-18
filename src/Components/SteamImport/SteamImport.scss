@@ -212,8 +212,7 @@
         transition: all 0.3s ease;
         
         &.Mui-active {
-            color: #1976d2;
-            transform: scale(1.1);
+            transform: scale(1.1); // colour comes from the theme's primary
         }
         
         &.Mui-completed {

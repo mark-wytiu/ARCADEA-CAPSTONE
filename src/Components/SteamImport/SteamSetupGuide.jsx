@@ -184,7 +184,7 @@ function SteamSetupGuide({ open, onClose }) {
                             <Typography variant="body2" sx={{ mb: 2 }}>
                                 You can use either your Steam ID or your custom URL name.
                             </Typography>
-                            <Paper elevation={1} sx={{ p: 2, mb: 2, bgcolor: 'grey.50' }}>
+                            <Paper elevation={1} sx={{ p: 2, mb: 2, bgcolor: 'action.hover' }}>
                                 <Typography variant="body2" sx={{ fontFamily: 'monospace' }}>
                                     <strong>Profile URL examples:</strong><br />
                                     • https://steamcommunity.com/id/<strong>your_username</strong>/<br />

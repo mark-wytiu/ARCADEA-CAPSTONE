@@ -24,20 +24,17 @@ function GamePageDisplay ({foundGame}) {
     };
 
     return (
-        <div className="page-display">
-            <img
-                className="page-display-img"
-                src={imageSrc}
-                alt={foundGame?.title || "game_image"}
-                width={640}
-                height={360}
-                loading="eager"
-                decoding="async"
-                fetchPriority="high"
-                onError={handleImageError}
-            />
-            <h1 className="page-display-title">Title: {foundGame.title}</h1>
-        </div>
+        <img
+            className="page-display-img"
+            src={imageSrc}
+            alt={foundGame?.title || "game_image"}
+            width={640}
+            height={360}
+            loading="eager"
+            decoding="async"
+            fetchPriority="high"
+            onError={handleImageError}
+        />
     )
 }
 

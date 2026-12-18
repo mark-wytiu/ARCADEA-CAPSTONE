@@ -11,7 +11,7 @@ const GameGrid = React.memo(({ games, page, totalPages, onPageChange, onClearFil
 
     if (games.length === 0) {
         return (
-            <Paper elevation={3} sx={{ p: 4, textAlign: 'center', borderRadius: 2, backgroundColor: 'rgba(255, 255, 255, 0.95)' }}>
+            <Paper elevation={3} sx={{ p: 4, textAlign: 'center', borderRadius: 2 }}>
                 <Typography variant="h5">
                     No games found matching your filters.
                 </Typography>

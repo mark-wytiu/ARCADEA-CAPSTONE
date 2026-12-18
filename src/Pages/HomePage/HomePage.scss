@@ -42,7 +42,7 @@
 
     &.Mui-selected {
       background: $gradient-accent !important;
-      color: white !important;
+      color: $neutral-900 !important;
       @include neon-glow($accent-purple);
     }
   }

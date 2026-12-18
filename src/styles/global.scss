@@ -95,20 +95,6 @@ a {
 }
 
 // ========================================
-// Form Elements
-// ========================================
-
-input,
-textarea,
-select {
-  @include form-input;
-}
-
-button {
-  @include gaming-button;
-}
-
-// ========================================
 // Utility Classes
 // ========================================
 
@@ -261,12 +247,7 @@ button {
 // Material-UI Overrides
 // ========================================
 
-// Override MUI default colors
-.MuiPaper-root {
-  background-color: $surface-primary !important;
-  color: $text-primary !important;
-}
-
+// Colors for MUI components come from the dark theme in App.jsx (single source).
 .MuiButton-root {
   text-transform: none !important;
   font-weight: 600 !important;
@@ -286,8 +267,7 @@ button {
 
 // Override MUI dialogs
 .MuiDialog-paper {
-  background-color: $bg-secondary !important;
-  border: 1px solid $border-primary !important;
+  border: 1px solid $surface-panel-border !important;
 }
 
 // ========================================
