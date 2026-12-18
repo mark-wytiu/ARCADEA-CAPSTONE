@@ -75,7 +75,7 @@ const HeroSection = () => {
                     letterSpacing: '0.01em',
                 }}
             >
-                Discover Your Next Gaming Adventure
+                Track your personal game library
             </Typography>
         </Box>
     );

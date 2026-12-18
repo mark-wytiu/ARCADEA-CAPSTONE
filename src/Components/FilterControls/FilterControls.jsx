@@ -22,6 +22,14 @@ import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 import { useNavigate } from 'react-router-dom';
 import './FilterControls.scss';
 
+// [value, label] for the Sort By select; GameResultsStats reuses the labels.
+export const SORT_OPTIONS = [
+    ['title', 'Title'],
+    ['releaseDate', 'Release Date'],
+    ['rating', 'Rating'],
+    ['developer', 'Developer'],
+];
+
 const FilterControls = React.memo(
     ({
         genres,
@@ -154,13 +162,12 @@ const FilterControls = React.memo(
                             label="Sort By"
                             onChange={handleSortChange}
                         >
-                            <MenuItem value="title">Title</MenuItem>
-                            <MenuItem value="releaseDate">Release Date</MenuItem>
-                            <MenuItem value="rating">Rating</MenuItem>
-                            <MenuItem value="developer">Developer</MenuItem>
+                            {SORT_OPTIONS.map(([value, label]) => (
+                                <MenuItem key={value} value={value}>{label}</MenuItem>
+                            ))}
                         </Select>
                     </FormControl>
-                    <Tooltip title={sortOrder === 'asc' ? 'Ascending — click for descending' : 'Descending — click for ascending'} arrow>
+                    <Tooltip title={sortOrder === 'asc' ? 'Ascending. Click for descending' : 'Descending. Click for ascending'} arrow>
                         <IconButton
                             type="button"
                             onClick={toggleSortOrder}

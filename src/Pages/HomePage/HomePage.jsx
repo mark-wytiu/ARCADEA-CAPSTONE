@@ -51,7 +51,6 @@ function HomePage() {
                     totalFilteredGames={filteredGames.length}
                     sortBy={sortInfo.sortBy}
                     sortOrder={sortInfo.sortOrder}
-                    isVirtualized={useVirtualization}
                 />
                 <GameGrid
                     games={gamesToDisplay}
