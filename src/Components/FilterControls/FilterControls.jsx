@@ -176,6 +176,7 @@ const FilterControls = React.memo(
 
                 <Box sx={{ 
                     display: 'flex', 
+                    flexWrap: 'wrap', // the three buttons don't fit one line inside the panel on phones
                     gap: 1.5, 
                     alignItems: 'center', 
                     flex: { xs: '1 1 100%', md: '0 0 auto' },
