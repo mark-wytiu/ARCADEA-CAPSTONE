@@ -61,7 +61,7 @@ export class RouteErrorBoundary extends React.Component {
                             Something went wrong
                         </Typography>
                         <Typography variant="body1" color="text.secondary" sx={{ mb: showDetails ? 2 : 3 }}>
-                            This page hit an unexpected error. Try reloading the page or navigate back home.
+                            This page hit an unexpected error. Reload it, or go back to your library.
                         </Typography>
                         {showDetails && (
                             <Typography
@@ -96,7 +96,7 @@ export class RouteErrorBoundary extends React.Component {
                                 to="/"
                                 startIcon={<HomeIcon />}
                             >
-                                Go to home
+                                Back to library
                             </Button>
                         </Stack>
                     </Paper>

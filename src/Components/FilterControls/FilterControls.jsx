@@ -160,7 +160,7 @@ const FilterControls = React.memo(
                             <MenuItem value="developer">Developer</MenuItem>
                         </Select>
                     </FormControl>
-                    <Tooltip title={sortOrder === 'asc' ? 'Ascending — click for descending' : 'Descending — click for ascending'} arrow>
+                    <Tooltip title={sortOrder === 'asc' ? 'Ascending. Click for descending' : 'Descending. Click for ascending'} arrow>
                         <IconButton
                             type="button"
                             onClick={toggleSortOrder}

@@ -84,7 +84,7 @@ function AddGame() {
 
                 {success && (
                     <Alert severity="success" sx={{ mb: 3 }}>
-                        Game added successfully! Redirecting to home page...
+                        Game added. Taking you back to your library...
                     </Alert>
                 )}
 

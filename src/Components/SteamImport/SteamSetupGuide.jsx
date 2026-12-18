@@ -60,8 +60,8 @@ function SteamSetupGuide({ open, onClose }) {
             
             <DialogContent>
                 <Alert severity="info" sx={{ mb: 3 }}>
-                    To import your Steam library, you'll need to set up Steam API access and ensure your profile is public.
-                    This is a one-time setup process.
+                    To import your Steam library, add a Steam API key to the backend and make your profile public.
+                    You only need to do this once.
                 </Alert>
 
                 <Stepper activeStep={activeStep} orientation="vertical">
@@ -69,7 +69,7 @@ function SteamSetupGuide({ open, onClose }) {
                         <StepLabel>Get Steam API Key</StepLabel>
                         <StepContent>
                             <Typography variant="body2" sx={{ mb: 2 }}>
-                                You need a Steam Web API key to access your game library data.
+                                The backend uses a Steam Web API key to read your game library.
                             </Typography>
                             <List dense>
                                 <ListItem>
@@ -104,7 +104,7 @@ function SteamSetupGuide({ open, onClose }) {
                                     </ListItemIcon>
                                     <ListItemText 
                                         primary="Copy your API key"
-                                        secondary="Save this key - you'll need it for configuration"
+                                        secondary="Keep it handy; you'll add it to the backend in step 4"
                                     />
                                 </ListItem>
                             </List>
@@ -156,8 +156,7 @@ function SteamSetupGuide({ open, onClose }) {
                             </List>
                             <Alert severity="warning" sx={{ mt: 2 }}>
                                 <Typography variant="body2">
-                                    <strong>Privacy Note:</strong> You can change these back to private after importing your games.
-                                    The import is a one-time process.
+                                    <strong>Privacy Note:</strong> The import runs once, so you can set these back to private afterwards.
                                 </Typography>
                             </Alert>
                             <Box sx={{ mb: 1 }}>
@@ -233,7 +232,7 @@ function SteamSetupGuide({ open, onClose }) {
                         <StepLabel>Configure ARCADEA</StepLabel>
                         <StepContent>
                             <Typography variant="body2" sx={{ mb: 2 }}>
-                                Add your Steam API key to the backend server's environment configuration (never the frontend's, which is public).
+                                Add your Steam API key to the backend's .env file. Never put it in the frontend's .env, because those values are built into the public site.
                             </Typography>
                             <Paper elevation={1} sx={{ p: 2, mb: 2, bgcolor: 'grey.900', color: 'white' }}>
                                 <Typography variant="body2" sx={{ fontFamily: 'monospace', fontSize: '0.85rem' }}>
@@ -243,8 +242,7 @@ function SteamSetupGuide({ open, onClose }) {
                             </Paper>
                             <Alert severity="success" sx={{ mt: 2 }}>
                                 <Typography variant="body2">
-                                    <strong>All set!</strong> You can now import your Steam library. 
-                                    Restart the application to apply the new configuration.
+                                    Restart the backend so it loads the key. Then you can import your Steam library.
                                 </Typography>
                             </Alert>
                             <Box sx={{ mb: 1 }}>
@@ -254,7 +252,7 @@ function SteamSetupGuide({ open, onClose }) {
                                     onClick={handleReset}
                                     sx={{ mt: 1, mr: 1 }}
                                 >
-                                    Restart Guide
+                                    Start over
                                 </Button>
                                 <Button
                                     onClick={handleBack}
@@ -274,7 +272,7 @@ function SteamSetupGuide({ open, onClose }) {
                         Try Demo Mode
                     </Typography>
                     <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
-                        Want to see how Steam import works? Use "demo" as your Steam ID to try it with sample data.
+                        Enter "demo" as your Steam ID to try the import with sample data.
                     </Typography>
                     <Paper elevation={1} sx={{ p: 2, bgcolor: 'info.light', color: 'info.contrastText' }}>
                         <Typography variant="body2" sx={{ fontFamily: 'monospace' }}>

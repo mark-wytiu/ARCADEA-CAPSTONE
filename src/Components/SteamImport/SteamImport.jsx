@@ -197,14 +197,14 @@ function SteamImport({ open, onClose, onImportComplete }) {
                         
                         <Alert severity="info" sx={{ mb: 3 }}>
                             <Typography variant="body2">
-                                <strong>Note:</strong> Your Steam profile must be set to public for this to work. 
-                                You can find your Steam ID in your profile URL or use your custom vanity URL.
+                                <strong>Note:</strong> Your Steam profile must be public for the import to work.
+                                Your Steam ID or custom URL name is in your profile URL.
                             </Typography>
                         </Alert>
                         
                         <Alert severity="success" sx={{ mb: 3 }}>
                             <Typography variant="body2">
-                                <strong>Try Demo Mode:</strong> Enter "demo" as your Steam ID to see how this works with sample data!
+                                <strong>Demo mode:</strong> enter "demo" as your Steam ID to try the import with sample data.
                             </Typography>
                         </Alert>
                         
@@ -340,7 +340,7 @@ function SteamImport({ open, onClose, onImportComplete }) {
 
                         {allOk && (
                             <Typography variant="body1" color="text.secondary">
-                                Successfully imported {successCount} game{successCount === 1 ? '' : 's'} from your Steam
+                                Imported {successCount} game{successCount === 1 ? '' : 's'} from your Steam
                                 library.
                             </Typography>
                         )}
