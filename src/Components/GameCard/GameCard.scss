@@ -98,6 +98,16 @@ $game-card-content-padding-x: spacing(2);
   box-sizing: border-box;
 }
 
+// On a real card the image stays laid out (a display:none lazy image may never load),
+// so the placeholder covers the media slot instead of stacking above it.
+.game-card:not(.game-card--skeleton) > .MuiSkeleton-root:first-of-type {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1;
+}
+
 .game-card .MuiCardContent-root.game-card__content {
   padding: $game-card-content-padding-y $game-card-content-padding-x;
   flex: 1 1 auto;

@@ -1,32 +1,13 @@
-import axios from 'axios';
+import apiClient from './api';
 
-const STEAM_API_KEY = process.env.REACT_APP_STEAM_API_KEY;
-const CORS_PROXY = process.env.REACT_APP_CORS_PROXY;
-const BASE_URL = 'https://api.steampowered.com';
-
-// Create axios instance for Steam Web API
-const steamAPI = axios.create({
-    baseURL: BASE_URL,
-    headers: {
-        'Content-Type': 'application/json'
-    }
-});
-
-// Add request interceptor to handle CORS if proxy is configured
-if (CORS_PROXY) {
-    steamAPI.interceptors.request.use((config) => {
-        config.url = `${CORS_PROXY}${config.baseURL}${config.url}`;
-        config.baseURL = '';
-        return config;
-    });
-}
+// Steam calls go through our backend's /steam proxy, which adds the API key server-side:
+// a key in the browser bundle is public, and Steam's API does not allow browser (CORS) calls.
 
 // Utility function to resolve Steam ID from vanity URL
 export const resolveVanityURL = async (vanityUrl) => {
     try {
-        const response = await steamAPI.get('/ISteamUser/ResolveVanityURL/v1/', {
+        const response = await apiClient.get('/steam/ISteamUser/ResolveVanityURL/v1/', {
             params: {
-                key: STEAM_API_KEY,
                 vanityurl: vanityUrl,
                 url_type: 1 // 1 for individual profile
             }
@@ -46,9 +27,8 @@ export const resolveVanityURL = async (vanityUrl) => {
 // Get basic player information
 export const getPlayerSummary = async (steamId) => {
     try {
-        const response = await steamAPI.get('/ISteamUser/GetPlayerSummaries/v2/', {
+        const response = await apiClient.get('/steam/ISteamUser/GetPlayerSummaries/v2/', {
             params: {
-                key: STEAM_API_KEY,
                 steamids: steamId
             }
         });
@@ -67,9 +47,8 @@ export const getPlayerSummary = async (steamId) => {
 // Get owned games with enhanced information
 export const getOwnedGames = async (steamId) => {
     try {
-        const response = await steamAPI.get('/IPlayerService/GetOwnedGames/v1/', {
+        const response = await apiClient.get('/steam/IPlayerService/GetOwnedGames/v1/', {
             params: {
-                key: STEAM_API_KEY,
                 steamid: steamId,
                 include_appinfo: true,
                 include_played_free_games: true,
@@ -93,8 +72,10 @@ export const convertSteamGameToAppFormat = (steamGame, gameDetails = null) => {
     const baseGame = {
         title: steamGame.name,
         platform: 'PC (Steam)',
-        // Use playtime as a rough indicator of rating (games with more playtime tend to be liked more)
-        rating: Math.min(5, Math.max(1, Math.round((steamGame.playtime_forever / 60) * 0.1) || 3)),
+        // Use playtime as a rough indicator of rating: 1 star per 10 hours played, clamped to 1-5
+        rating: steamGame.playtime_forever == null
+            ? 3
+            : Math.min(5, Math.max(1, Math.round(steamGame.playtime_forever / 600))),
         image: `https://media.steampowered.com/steamcommunity/public/images/apps/${steamGame.appid}/${steamGame.img_icon_url}.jpg`,
         steamAppId: steamGame.appid,
         playtimeForever: steamGame.playtime_forever,
@@ -179,8 +160,8 @@ const getDemoSteamData = () => {
 // Main function to import Steam library
 export const importSteamLibrary = async (steamIdOrVanity) => {
     try {
-        // Check if we're in demo mode (no API key or demo input)
-        if (!STEAM_API_KEY || steamIdOrVanity.toLowerCase() === 'demo' || steamIdOrVanity === 'demo_user') {
+        // Demo mode: sample data without calling Steam
+        if (steamIdOrVanity.toLowerCase() === 'demo' || steamIdOrVanity === 'demo_user') {
             console.warn('Running in demo mode - using sample data');
             return new Promise(resolve => {
                 setTimeout(() => {

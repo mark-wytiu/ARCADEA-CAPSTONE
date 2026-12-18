@@ -74,7 +74,7 @@ export class RouteErrorBoundary extends React.Component {
                                     textAlign: 'left',
                                     overflow: 'auto',
                                     maxHeight: 160,
-                                    bgcolor: 'grey.100',
+                                    bgcolor: 'action.hover',
                                     borderRadius: 1,
                                     fontFamily: 'monospace',
                                     fontSize: '0.75rem',

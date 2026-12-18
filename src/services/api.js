@@ -186,28 +186,9 @@ export const gameAPI = {
 			return null;
 		}
 
-		const cacheKey = getCacheKey(`/games/${gameId}`);
-		const cachedData = getFromCache(cacheKey);
-
-		if (cachedData) {
-			return cachedData;
-		}
-
-		if (pendingRequests.has(cacheKey)) {
-			return pendingRequests.get(cacheKey);
-		}
-
-		const requestPromise = apiClient.get(`/games/${gameId}`).then(response => {
-			setCache(cacheKey, response.data);
-			pendingRequests.delete(cacheKey);
-			return response.data;
-		}).catch(() => {
-			pendingRequests.delete(cacheKey);
-			return null;
-		});
-
-		pendingRequests.set(cacheKey, requestPromise);
-		return requestPromise;
+		// Share getGameById's cache and in-flight request, but swallow the error only here:
+		// a real visit to the page that joins this request must still see the failure.
+		return gameAPI.getGameById(gameId).catch(() => null);
 	},
 
 };

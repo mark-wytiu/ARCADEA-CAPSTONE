@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import {
     Dialog,
     DialogTitle,
@@ -49,6 +49,7 @@ function SteamImport({ open, onClose, onImportComplete }) {
     const [importProgress, setImportProgress] = useState(0);
     const [showSetupGuide, setShowSetupGuide] = useState(false);
     const [lastImportSummary, setLastImportSummary] = useState({ successCount: 0, failureCount: 0 });
+    const autoCloseTimerRef = useRef(null);
 
     const resetDialog = () => {
         setActiveStep(0);
@@ -62,6 +63,10 @@ function SteamImport({ open, onClose, onImportComplete }) {
     };
 
     const handleClose = () => {
+        if (loading) {
+            return; // a lookup or save is still running; closing wouldn't stop it
+        }
+        clearTimeout(autoCloseTimerRef.current);
         resetDialog();
         onClose();
     };
@@ -169,7 +174,7 @@ function SteamImport({ open, onClose, onImportComplete }) {
             }
             
             // Auto-close after showing success
-            setTimeout(() => {
+            autoCloseTimerRef.current = setTimeout(() => {
                 handleClose();
             }, 2000);
             
@@ -389,7 +394,7 @@ function SteamImport({ open, onClose, onImportComplete }) {
                             <HelpIcon />
                         </IconButton>
                     </Tooltip>
-                    <IconButton onClick={handleClose}>
+                    <IconButton onClick={handleClose} disabled={loading} aria-label="Close">
                         <CloseIcon />
                     </IconButton>
                 </Box>

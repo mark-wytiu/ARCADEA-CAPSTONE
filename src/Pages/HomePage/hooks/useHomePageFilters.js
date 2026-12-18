@@ -3,10 +3,12 @@ import { useSearchParams } from 'react-router-dom';
 
 const debounce = (func, delay) => {
     let timeoutId;
-    return (...args) => {
+    const debounced = (...args) => {
         clearTimeout(timeoutId);
         timeoutId = setTimeout(() => func.apply(null, args), delay);
     };
+    debounced.cancel = () => clearTimeout(timeoutId);
+    return debounced;
 };
 
 /**
@@ -32,16 +34,32 @@ export function useHomePageFilters(games) {
                     newSearchParams.set(key, value.toString());
                 }
             });
+            // A filter or sort change starts again from the first page.
+            if (!('page' in updates)) {
+                newSearchParams.delete('page');
+            }
             return newSearchParams;
         });
     }, [setSearchParams]);
 
-    const debouncedUpdateSearch = useRef(
-        debounce((value) => {
-            setDebouncedSearchTerm(value);
-            updateURLParams({ search: value });
-        }, 300)
-    ).current;
+    // The debounced call fires later, so it must use the latest updateURLParams:
+    // react-router's setSearchParams passes `prev` from the render it was created in.
+    const updateURLParamsRef = useRef(updateURLParams);
+    useEffect(() => {
+        updateURLParamsRef.current = updateURLParams;
+    }, [updateURLParams]);
+
+    const debouncedUpdateSearch = useMemo(
+        () =>
+            debounce((value) => {
+                setDebouncedSearchTerm(value);
+                updateURLParamsRef.current({ search: value });
+            }, 300),
+        []
+    );
+
+    // Don't let a pending search update navigate after the page has unmounted.
+    useEffect(() => debouncedUpdateSearch.cancel, [debouncedUpdateSearch]);
 
     useEffect(() => {
         const urlSearch = searchParams.get('search') || '';
@@ -139,13 +157,14 @@ export function useHomePageFilters(games) {
     );
 
     const clearFilters = useCallback(() => {
+        debouncedUpdateSearch.cancel();
         setSearchTerm('');
         setSelectedGenre('All');
         setSelectedPlatform('All');
         setSortBy('title');
         setSortOrder('asc');
         setSearchParams(new URLSearchParams());
-    }, [setSearchParams]);
+    }, [setSearchParams, debouncedUpdateSearch]);
 
     const filterControlsProps = useMemo(
         () => ({

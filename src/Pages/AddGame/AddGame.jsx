@@ -111,7 +111,8 @@ function AddGame() {
                             handleChange={handleChange}
                         />
                         
-                        <FormActions loading={loading} />
+                        {/* Stay disabled after success so the redirect delay can't post a duplicate */}
+                        <FormActions loading={loading || success} />
                     </Grid>
                 </Box>
             </StyledPaper>
