@@ -1,7 +1,9 @@
 import React from 'react';
 import { Box, Typography } from '@mui/material';
+import { SORT_OPTIONS } from '../FilterControls/FilterControls';
 
-const GameResultsStats = ({ shownGamesCount, totalFilteredGames, sortBy, sortOrder, isVirtualized = false }) => {
+const GameResultsStats = ({ shownGamesCount, totalFilteredGames, sortBy, sortOrder }) => {
+    const sortLabel = (SORT_OPTIONS.find(([value]) => value === sortBy)?.[1] ?? sortBy).toLowerCase();
     return (
         <Box
             sx={{
@@ -23,7 +25,7 @@ const GameResultsStats = ({ shownGamesCount, totalFilteredGames, sortBy, sortOrd
                     fontSize: '1rem'
                 }}
             >
-                Showing {shownGamesCount} of {totalFilteredGames} games{isVirtualized ? ' (virtualized)' : ''}
+                Showing {shownGamesCount} of {totalFilteredGames} games
             </Typography>
             <Typography
                 variant="body2"
@@ -34,7 +36,7 @@ const GameResultsStats = ({ shownGamesCount, totalFilteredGames, sortBy, sortOrd
                     fontSize: '0.9rem'
                 }}
             >
-                Sorted by {sortBy} ({sortOrder})
+                Sorted by {sortLabel}, {sortOrder === 'desc' ? 'descending' : 'ascending'}
             </Typography>
         </Box>
     );
