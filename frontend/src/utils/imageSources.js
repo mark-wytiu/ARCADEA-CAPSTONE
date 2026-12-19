@@ -1,13 +1,11 @@
 /**
- * Game image URLs from the API may be relative (e.g. ./Game-Images/foo.png), absolute
+ * Game image URLs from the API may be relative (e.g. ./Game-Images/foo.png, served from public/), absolute
  * https (Steam), or missing. Optional CDN resizing via REACT_APP_IMAGE_CDN_TEMPLATE:
  *   https://images.weserv.nl/?url={encodedUrl}&w={width}&output=webp&n=-1
  * ({encodedUrl} = encodeURIComponent(source), {width} = target width in px)
  *
  * Opt-in modern format probes (.webp/.avif siblings): REACT_APP_IMAGE_MODERN_FORMATS=true
  */
-
-const API_BASE = (process.env.REACT_APP_API_BASE_URL || 'http://localhost:5050').replace(/\/$/, '');
 
 const MODERN_FORMAT_REWRITES = ['avif', 'webp'];
 const RASTER_EXTENSION_REGEX = /^(.*)\.(jpe?g|png)(\?.*)?$/i;
@@ -33,7 +31,8 @@ export const resolveGameImageUrl = (raw) => {
         return normalized;
     }
     const path = normalized.replace(/^\.\//, '');
-    return `${API_BASE}/${path}`;
+    // Bundled covers live in this app's public/ folder; the API doesn't serve them.
+    return `${process.env.PUBLIC_URL || ''}/${path}`;
 };
 
 const buildCdnSizedUrl = (absoluteUrl, width) => {
