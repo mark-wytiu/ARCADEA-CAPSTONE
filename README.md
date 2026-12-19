@@ -7,78 +7,43 @@ ARCADEA is a game library app designed for passionate gamers who crave variety a
 ### Prerequisites
 
 -   Node.js (v14 or newer)
--   npm or yarn
+-   npm
 -   Git
 
 ### Installation and Setup
 
-1. Clone the frontend repository:
+1. Clone this repository:
 
 ```
-git clone https://github.com/mark-wytiu/ARCADEA-CAPSTONE-frontend.git
-cd ARCADEA-CAPSTONE-frontend
+git clone https://github.com/mark-wytiu/ARCADEA-CAPSTONE.git
+cd ARCADEA-CAPSTONE
 ```
 
-2. Install dependencies:
+2. Install dependencies for the root, backend and frontend:
 
 ```
-npm install
+npm run install:all
 ```
 
-3. Create a `.env` file in the root directory with:
+3. Create the env files:
 
 ```
-REACT_APP_API_BASE_URL=http://localhost:5050
+cp backend/.env.example backend/.env
+cp frontend/.env.example frontend/.env.local
 ```
 
 ### Running the Application
 
-#### Option 1: Run Frontend and Backend Separately
-
-**To run the backend:**
-
 ```
-git clone https://github.com/mark-wytiu/ARCADEA-CAPSTONE-backend.git
-cd ARCADEA-CAPSTONE-backend
-npm install
-npm start
+npm run dev
 ```
 
-**To run the frontend:**
-
-```
-cd ARCADEA-CAPSTONE-frontend
-npm start
-```
-
-#### Option 2: Using the Development Script (macOS)
-
-We've included a convenient script that launches both frontend and backend servers at once:
-
-1. Make the script executable:
-
-```
-chmod +x dev.sh
-```
-
-2. Run the script:
-
-```
-./dev.sh
-```
-
-This will:
-
--   Clone the backend repository if it doesn't exist
--   Start the backend server in a separate terminal window
--   Start the frontend development server in the current terminal
-
-### Accessing the App
-
-Once both servers are running:
-
--   The frontend will be available at: http://localhost:3000
+-   The frontend will be available at: http://localhost:3001
 -   The backend API will be available at: http://localhost:5050
+
+### Deployment
+
+When deploying the frontend to Vercel, set the project's Root Directory to `frontend/`.
 
 ## Features
 
@@ -92,15 +57,17 @@ Once both servers are running:
 -   React.js
 -   Material UI
 -   Express.js
--   MySQL
+-   JSON file storage
 -   Axios
 
 ## Project Structure
 
--   `/src/components`: React components
--   `/src/pages`: Page components
--   `/src/services`: API service layer
--   `/src/assets`: Static assets (images, styles)
+-   `/frontend/src/components`: React components
+-   `/frontend/src/pages`: Page components
+-   `/frontend/src/services`: API service layer
+-   `/frontend/src/assets`: Static assets (images, styles)
+-   `/backend/Routes`: Express routes
+-   `/backend/Data`: JSON data files
 
 ## Contact
 
