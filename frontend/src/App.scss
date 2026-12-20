@@ -2,14 +2,6 @@
 
 .App {
   min-height: 100vh;
-  position: relative;
-}
-
-/* Ensure all pages have proper top spacing for fixed header */
-.page-container {
-  padding-top: 80px; /* Base padding for fixed header */
-}
-
-.main-content {
-  padding-top: 80px !important; /* Adjust padding to clear the fixed header */
+  display: flex;
+  flex-direction: column;
 }

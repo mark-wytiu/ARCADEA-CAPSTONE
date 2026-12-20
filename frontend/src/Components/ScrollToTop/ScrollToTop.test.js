@@ -1,0 +1,30 @@
+import { render, screen, fireEvent } from '@testing-library/react';
+import { MemoryRouter, useNavigate } from 'react-router-dom';
+import ScrollToTop from './ScrollToTop';
+
+function Nav() {
+    const navigate = useNavigate();
+    return (
+        <>
+            <button onClick={() => navigate('/?page=2')}>page 2</button>
+            <button onClick={() => navigate('/game/1')}>game</button>
+        </>
+    );
+}
+
+test('scrolls to top on path change but not on query change', () => {
+    window.scrollTo = jest.fn();
+    render(
+        <MemoryRouter initialEntries={['/']}>
+            <ScrollToTop />
+            <Nav />
+        </MemoryRouter>
+    );
+    window.scrollTo.mockClear();
+
+    fireEvent.click(screen.getByText('page 2'));
+    expect(window.scrollTo).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByText('game'));
+    expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
+});
