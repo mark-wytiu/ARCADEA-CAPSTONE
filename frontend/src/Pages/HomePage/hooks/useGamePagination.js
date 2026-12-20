@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
-const GAMES_PER_PAGE = 8;
+// 12 fills whole rows at 4, 3, 2 and 1 columns.
+export const GAMES_PER_PAGE = 12;
 
 export const useGamePagination = (filteredGames) => {
     const [searchParams, setSearchParams] = useSearchParams();

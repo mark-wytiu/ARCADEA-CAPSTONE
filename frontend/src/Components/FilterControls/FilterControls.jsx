@@ -195,7 +195,7 @@ const FilterControls = React.memo(
                         startIcon={<FilterListIcon />}
                         onClick={clearFilters}
                         className="filter-controls__clear-button"
-                        sx={{ whiteSpace: 'nowrap', flexShrink: 0 }}
+                        sx={{ whiteSpace: 'nowrap', flex: { xs: '1 1 0', md: '0 0 auto' } }}
                     >
                         Clear
                     </Button>
@@ -215,7 +215,7 @@ const FilterControls = React.memo(
                             startIcon={<CloudDownloadIcon />}
                             onClick={onSteamImportOpen}
                             className="filter-controls__steam-button"
-                            sx={{ whiteSpace: 'nowrap', flexShrink: 0 }}
+                            sx={{ whiteSpace: 'nowrap', flex: { xs: '1 1 0', md: '0 0 auto' } }}
                         >
                             Steam
                         </Button>
