@@ -3,8 +3,7 @@ const app = express();
 const gameRoutes = require("./Routes/game.js");
 require("dotenv").config();
 const cors = require("cors");
-const PORT = process.env.PORT || 5051;
-console.log(process.env.PORT);
+const PORT = process.env.PORT || 5050;
 
 // Configure CORS for production
 const corsOptions = {
