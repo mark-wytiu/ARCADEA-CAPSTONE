@@ -44,7 +44,7 @@ function Header() {
         <AppBar position="fixed" className="header-container">
             <Container maxWidth="xxl">
                 <Toolbar disableGutters>
-                    <Box sx={{ flexGrow: 1, display: { xs: 'flex', md: 'none' }, alignItems: 'center' }}>
+                    <Box sx={{ flex: '1 1 0', display: { xs: 'flex', md: 'none' }, alignItems: 'center' }}>
                         <IconButton
                             size="large"
                             aria-label="Open navigation menu"
@@ -97,7 +97,7 @@ function Header() {
                         sx={{
                             display: 'flex',
                             alignItems: 'center',
-                            flexGrow: { xs: 1, md: 0 },
+                            flexGrow: 0,
                             color: 'inherit',
                             textDecoration: 'none',
                             mr: { md: 2 },
@@ -109,7 +109,8 @@ function Header() {
                         </Typography>
                     </Box>
 
-                    <Box sx={{ flexGrow: 1, display: { xs: 'none', md: 'block' } }} />
+                    {/* Equal-basis twin of the menu box, so the logo centres on phones */}
+                    <Box sx={{ flex: '1 1 0' }} />
 
                     <Box sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: 0.5 }}>
                         {NAV_ITEMS.map((item) => (

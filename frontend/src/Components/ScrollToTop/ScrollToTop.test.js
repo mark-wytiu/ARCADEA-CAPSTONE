@@ -26,5 +26,6 @@ test('scrolls to top on path change but not on query change', () => {
     expect(window.scrollTo).not.toHaveBeenCalled();
 
     fireEvent.click(screen.getByText('game'));
-    expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
+    // 'instant' overrides the global smooth scroll-behavior so a new page starts at the top.
+    expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, left: 0, behavior: 'instant' });
 });
