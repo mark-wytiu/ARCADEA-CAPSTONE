@@ -7,6 +7,7 @@ import Header from "./Components/Header/Header";
 import Footer from "./Components/Footer/Footer";
 import { RouteErrorBoundary } from "./Components/RouteErrorBoundary/RouteErrorBoundary";
 import { PageLoading } from "./Components/PageStates/PageStates";
+import ScrollToTop from "./Components/ScrollToTop/ScrollToTop";
 
 // Lazy load components
 const HomePage = React.lazy(() => import("./Pages/HomePage/HomePage"));
@@ -29,23 +30,41 @@ const theme = createTheme({
   },
 });
 
+const BACKDROP_URL = `${process.env.PUBLIC_URL ?? ''}/images/carl-raw-m3hn2Kn5Bns-unsplash.jpg`;
+
+// Darken the arcade photo for readable type; first layer stacks above the image.
+const BACKDROP_SCRIM =
+    'linear-gradient(180deg, rgba(10, 10, 10, 0.52) 0%, rgba(13, 20, 33, 0.74) 42%, rgba(10, 10, 10, 0.88) 100%), radial-gradient(120% 80% at 50% 0%, rgba(10, 10, 10, 0.35) 0%, transparent 55%)';
+
+const MAIN_SX = {
+    flex: 1,
+    pt: '64px', // fixed header offset
+    backgroundColor: '#0a0a0a',
+    backgroundImage: `${BACKDROP_SCRIM}, url(${BACKDROP_URL})`,
+    backgroundRepeat: 'no-repeat',
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+};
+
 function AppRoutes() {
   const location = useLocation();
 
   return (
     <>
+      <ScrollToTop />
       <Header />
-      <Box sx={{ height: '64px' }} /> {/* Toolbar offset for fixed header */}
-      <RouteErrorBoundary routePath={location.pathname}>
-        <Suspense fallback={<PageLoading label="Loading page" />}>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/game/:id" element={<GamePage />} />
-            <Route path="/add-game" element={<AddGame />} />
-            <Route path="*" element={<NotFoundPage />} />
-          </Routes>
-        </Suspense>
-      </RouteErrorBoundary>
+      <Box component="main" sx={MAIN_SX}>
+        <RouteErrorBoundary routePath={location.pathname}>
+          <Suspense fallback={<PageLoading label="Loading page" />}>
+            <Routes>
+              <Route path="/" element={<HomePage />} />
+              <Route path="/game/:id" element={<GamePage />} />
+              <Route path="/add-game" element={<AddGame />} />
+              <Route path="*" element={<NotFoundPage />} />
+            </Routes>
+          </Suspense>
+        </RouteErrorBoundary>
+      </Box>
       <Footer />
     </>
   );

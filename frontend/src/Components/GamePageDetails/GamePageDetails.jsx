@@ -1,7 +1,9 @@
 import { Box, Chip, Rating, Stack, Typography } from '@mui/material';
 
 // Form saves price as a number (or null); Steam imports save a ready-made string like "$19.99".
+// Seed data stores bare number strings like "4.99".
 export function formatPrice(price) {
+    if (typeof price === 'string' && /^\d+(\.\d+)?$/.test(price.trim())) price = Number(price);
     if (price === 0) return 'Free';
     if (typeof price === 'number') return Number.isFinite(price) ? `$${price.toFixed(2)}` : null;
     return price || null;

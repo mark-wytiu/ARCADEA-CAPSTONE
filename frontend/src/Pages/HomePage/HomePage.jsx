@@ -19,12 +19,6 @@ import GameGridSkeleton from "../../Components/GameGrid/GameGridSkeleton";
 import SteamImport from "../../Components/SteamImport/SteamImport";
 import { PageError } from "../../Components/PageStates/PageStates";
 
-const HERO_BG_URL = `${process.env.PUBLIC_URL ?? ''}/images/carl-raw-m3hn2Kn5Bns-unsplash.jpg`;
-
-// Darken hero photo for readable type; first layer stacks above the image.
-const HERO_SCRIM =
-    'linear-gradient(180deg, rgba(10, 10, 10, 0.52) 0%, rgba(13, 20, 33, 0.74) 42%, rgba(10, 10, 10, 0.88) 100%), radial-gradient(120% 80% at 50% 0%, rgba(10, 10, 10, 0.35) 0%, transparent 55%)';
-
 const VIRTUALIZATION_THRESHOLD = 60;
 
 function HomePage() {
@@ -66,19 +60,8 @@ function HomePage() {
 
     return (
         <Box
-            sx={{
-                width: '100%',
-                backgroundColor: '#0a0a0a',
-                backgroundImage: `${HERO_SCRIM}, url(${HERO_BG_URL})`,
-                backgroundRepeat: 'no-repeat, no-repeat, no-repeat',
-                backgroundSize: 'cover, cover, cover',
-                backgroundPosition: 'center, center, center',
-                backgroundAttachment: 'scroll',
-                minHeight: '100vh',
-                paddingY: 3,
-                paddingTop: '80px', // fixed header offset
-            }}
-            className="home-page-container main-content"
+            sx={{ width: '100%', paddingY: 3 }}
+            className="home-page-container"
         >
             <Container maxWidth="xl">
                 <HeroSection />

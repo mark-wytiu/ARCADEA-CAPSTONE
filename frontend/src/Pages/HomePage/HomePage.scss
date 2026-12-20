@@ -1,10 +1,8 @@
 @import '../../styles/theme/index';
 
 .home-page-container {
-  // Use background-color only so `background-image` from inline styles (hero photo + overlay) is not reset.
-  background-color: $bg-primary;
+  // Transparent: the app shell paints the arcade backdrop behind every page.
   color: $text-primary;
-  min-height: 100vh;
   padding: 2rem; /* Regular padding for content */
   display: flex;
   flex-direction: column;

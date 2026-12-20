@@ -4,7 +4,7 @@
     // Dark app surface: the global h1/h3 text is white, so a light background made it unreadable.
     @include app-surface-panel($radius: 20px);
     max-width: min(60rem, 100% - 3rem); // centred on desktop, 1.5rem side gaps on phones
-    margin: 5.5rem auto 1.5rem;
+    margin: 1.5rem auto;
     padding: 1.5rem;
 
     &__body {

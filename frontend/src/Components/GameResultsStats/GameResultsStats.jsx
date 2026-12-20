@@ -10,9 +10,11 @@ const GameResultsStats = ({ shownGamesCount, totalFilteredGames, sortBy, sortOrd
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
+                flexWrap: 'wrap',
+                gap: 0.5,
                 mb: 3,
                 mt: 4,
-                px: 2
+                px: { xs: 0.5, sm: 2 },
             }}
             className="game-count"
         >

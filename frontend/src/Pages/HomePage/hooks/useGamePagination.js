@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useCallback } from 'react';
 import { useSearchParams } from 'react-router-dom';
 
-const GAMES_PER_PAGE = 8;
+// 12 fills whole rows at 4, 3, 2 and 1 columns.
+export const GAMES_PER_PAGE = 12;
 
 export const useGamePagination = (filteredGames) => {
     const [searchParams, setSearchParams] = useSearchParams();
@@ -49,7 +50,8 @@ export const useGamePagination = (filteredGames) => {
             return newSearchParams;
         });
 
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     }, [setSearchParams]);
 
     return { page: currentPage, totalPages, currentPageGames, handlePageChange };
