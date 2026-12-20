@@ -7,13 +7,11 @@ import {
     Typography,
     Menu,
     Container,
-    Avatar,
     Button,
-    Tooltip,
     MenuItem,
 } from '@mui/material';
-import { createSvgIcon } from '@mui/material/utils';
 import MenuIcon from '@mui/icons-material/Menu';
+import SportsEsportsIcon from '@mui/icons-material/SportsEsports';
 import { Link, useLocation } from 'react-router-dom';
 
 import './Header.scss';
@@ -22,11 +20,6 @@ const NAV_ITEMS = [
     { label: 'Home', path: '/' },
     { label: 'Add Games', path: '/add-game' },
 ];
-
-const HomeIcon = createSvgIcon(
-    <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z" />,
-    'Home',
-);
 
 function isNavActive(pathname, itemPath) {
     if (itemPath === '/') {
@@ -110,7 +103,7 @@ function Header() {
                             mr: { md: 2 },
                         }}
                     >
-                        <HomeIcon sx={{ mr: 1 }} />
+                        <SportsEsportsIcon sx={{ mr: 1, color: 'primary.main' }} />
                         <Typography component="span" className="header-title" variant="h6" noWrap>
                             Arcadea
                         </Typography>
@@ -130,14 +123,6 @@ function Header() {
                                 {item.label}
                             </Button>
                         ))}
-                    </Box>
-
-                    <Box sx={{ flexGrow: 0, ml: { xs: 1, md: 2 } }}>
-                        <Tooltip title="Profile">
-                            <IconButton sx={{ p: 0 }} aria-label="User profile (placeholder)">
-                                <Avatar alt="Mark Wy Tiu" src="/static/images/avatar/2.jpg" sx={{ bgcolor: '#5e60ce' }} />
-                            </IconButton>
-                        </Tooltip>
                     </Box>
                 </Toolbar>
             </Container>
