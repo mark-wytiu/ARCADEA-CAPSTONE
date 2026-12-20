@@ -50,7 +50,8 @@ export const useGamePagination = (filteredGames) => {
             return newSearchParams;
         });
 
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+        const reduceMotion = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
     }, [setSearchParams]);
 
     return { page: currentPage, totalPages, currentPageGames, handlePageChange };
