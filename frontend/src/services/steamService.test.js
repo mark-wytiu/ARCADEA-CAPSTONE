@@ -1,7 +1,7 @@
 import { convertSteamGameToAppFormat } from './steamService';
 
 // Pure conversion only; skip loading axios (its ESM build doesn't run under CRA's Jest).
-jest.mock('./api', () => ({}));
+vi.mock('./api', () => ({}));
 
 const ratingFor = (minutes) =>
     convertSteamGameToAppFormat({ appid: 1, name: 'Game', playtime_forever: minutes }).rating;

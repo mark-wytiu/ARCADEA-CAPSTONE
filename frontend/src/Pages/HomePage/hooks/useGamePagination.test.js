@@ -11,8 +11,8 @@ test('useGamePagination shows 12 per page', () => {
 });
 
 test('page change scrolls instantly under reduced motion', () => {
-    window.matchMedia = jest.fn(() => ({ matches: true }));
-    window.scrollTo = jest.fn();
+    window.matchMedia = vi.fn(() => ({ matches: true }));
+    window.scrollTo = vi.fn();
     const { result } = renderHook(() => useGamePagination(games), { wrapper: MemoryRouter });
     act(() => result.current.handlePageChange(null, 2));
     expect(window.scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'auto' });

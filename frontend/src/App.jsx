@@ -30,7 +30,7 @@ const theme = createTheme({
   },
 });
 
-const BACKDROP_URL = `${process.env.PUBLIC_URL ?? ''}/images/carl-raw-m3hn2Kn5Bns-unsplash.jpg`;
+const BACKDROP_URL = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/images/carl-raw-m3hn2Kn5Bns-unsplash.jpg`;
 
 // Darken the arcade photo for readable type; first layer stacks above the image.
 const BACKDROP_SCRIM =

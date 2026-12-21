@@ -13,7 +13,7 @@ function Nav() {
 }
 
 test('scrolls to top on path change but not on query change', () => {
-    window.scrollTo = jest.fn();
+    window.scrollTo = vi.fn();
     render(
         <MemoryRouter initialEntries={['/']}>
             <ScrollToTop />
