@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_BASE_URL = process.env.REACT_APP_API_BASE_URL || 'http://localhost:5050';
+const API_BASE_URL = import.meta.env.REACT_APP_API_BASE_URL || 'http://localhost:5050';
 
 // Simple in-memory cache
 const cache = new Map();
@@ -88,7 +88,7 @@ apiClient.interceptors.request.use(
 apiClient.interceptors.response.use(
 	(response) => {
 		// Log request duration in development (warn is allowed by eslint no-console)
-		if (process.env.NODE_ENV === 'development' && response.config.metadata) {
+		if (import.meta.env.DEV && response.config.metadata) {
 			const duration = new Date() - response.config.metadata.startTime;
 			console.warn(`API Request to ${response.config.url} took ${duration}ms`);
 		}

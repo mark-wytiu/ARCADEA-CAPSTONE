@@ -32,11 +32,11 @@ export const resolveGameImageUrl = (raw) => {
     }
     const path = normalized.replace(/^\.\//, '');
     // Bundled covers live in this app's public/ folder; the API doesn't serve them.
-    return `${process.env.PUBLIC_URL || ''}/${path}`;
+    return `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path}`;
 };
 
 const buildCdnSizedUrl = (absoluteUrl, width) => {
-    const template = process.env.REACT_APP_IMAGE_CDN_TEMPLATE;
+    const template = import.meta.env.REACT_APP_IMAGE_CDN_TEMPLATE;
     if (!template || !absoluteUrl || !width) {
         return null;
     }
@@ -49,7 +49,7 @@ const buildCdnSizedUrl = (absoluteUrl, width) => {
 };
 
 const modernFormatAlternates = (url) => {
-    if (process.env.REACT_APP_IMAGE_MODERN_FORMATS !== 'true' || !url) {
+    if (import.meta.env.REACT_APP_IMAGE_MODERN_FORMATS !== 'true' || !url) {
         return [];
     }
     return MODERN_FORMAT_REWRITES.map((format) => toModernFormat(url, format)).filter(Boolean);

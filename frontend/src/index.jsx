@@ -13,8 +13,8 @@ root.render(
 
 function sendWebVital(metric) {
   const logVitals =
-    process.env.NODE_ENV === 'development' ||
-    process.env.REACT_APP_LOG_WEB_VITALS === 'true';
+    import.meta.env.DEV ||
+    import.meta.env.REACT_APP_LOG_WEB_VITALS === 'true';
 
   if (logVitals) {
     // eslint-disable-next-line no-console -- intentional Web Vitals diagnostics

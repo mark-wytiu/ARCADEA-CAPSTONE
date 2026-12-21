@@ -33,7 +33,7 @@ export class RouteErrorBoundary extends React.Component {
 
     render() {
         if (this.state.hasError) {
-            const showDetails = process.env.NODE_ENV === 'development' && this.state.error?.message;
+            const showDetails = import.meta.env.DEV && this.state.error?.message;
 
             return (
                 <Box

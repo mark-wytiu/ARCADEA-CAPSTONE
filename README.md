@@ -6,7 +6,7 @@ ARCADEA is a game library app designed for passionate gamers who crave variety a
 
 ### Prerequisites
 
--   Node.js (v14 or newer)
+-   Node.js (v22.12 or newer)
 -   npm
 -   Git
 
