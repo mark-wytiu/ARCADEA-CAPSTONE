@@ -28,7 +28,12 @@ import {
     CheckCircle as CheckIcon
 } from '@mui/icons-material';
 
-function SteamSetupGuide({ open, onClose }) {
+interface SteamSetupGuideProps {
+    open: boolean;
+    onClose: () => void;
+}
+
+function SteamSetupGuide({ open, onClose }: SteamSetupGuideProps) {
     const [activeStep, setActiveStep] = React.useState(0);
 
     const handleNext = () => {

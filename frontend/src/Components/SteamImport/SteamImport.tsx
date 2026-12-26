@@ -33,23 +33,31 @@ import {
     WarningAmber as WarningAmberIcon
 } from '@mui/icons-material';
 import { importSteamLibrary, extractSteamIdFromUrl, isValidSteamId } from '../../services/steamService';
+import type { ImportedGame, SteamLibrary } from '../../services/steamService';
+import type { ImportSummary } from '../../Pages/HomePage/hooks/useSteamImport';
 import { gameAPI } from '../../services/api';
 import SteamSetupGuide from './SteamSetupGuide';
 import './SteamImport.scss';
 
 const steps = ['Enter Steam ID', 'Import Games', 'Review & Save'];
 
-function SteamImport({ open, onClose, onImportComplete }) {
+interface SteamImportProps {
+    open: boolean;
+    onClose: () => void;
+    onImportComplete?: (summary: ImportSummary) => void;
+}
+
+function SteamImport({ open, onClose, onImportComplete }: SteamImportProps) {
     const [activeStep, setActiveStep] = useState(0);
     const [steamInput, setSteamInput] = useState('');
     const [loading, setLoading] = useState(false);
-    const [error, setError] = useState(null);
-    const [importData, setImportData] = useState(null);
-    const [selectedGames, setSelectedGames] = useState([]);
+    const [error, setError] = useState<string | null>(null);
+    const [importData, setImportData] = useState<SteamLibrary | null>(null);
+    const [selectedGames, setSelectedGames] = useState<ImportedGame[]>([]);
     const [importProgress, setImportProgress] = useState(0);
     const [showSetupGuide, setShowSetupGuide] = useState(false);
     const [lastImportSummary, setLastImportSummary] = useState({ successCount: 0, failureCount: 0 });
-    const autoCloseTimerRef = useRef(null);
+    const autoCloseTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
     const resetDialog = () => {
         setActiveStep(0);
@@ -71,7 +79,7 @@ function SteamImport({ open, onClose, onImportComplete }) {
         onClose();
     };
 
-    const handleSteamInputChange = (event) => {
+    const handleSteamInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         const value = event.target.value;
         setSteamInput(value);
         
@@ -118,7 +126,8 @@ function SteamImport({ open, onClose, onImportComplete }) {
         }
     };
 
-    const handleGameSelection = (gameIndex) => {
+    const handleGameSelection = (gameIndex: number) => {
+        if (!importData) return;
         setSelectedGames(prev => {
             const isSelected = prev.some(game => game.steamAppId === importData.games[gameIndex].steamAppId);
             
@@ -131,6 +140,7 @@ function SteamImport({ open, onClose, onImportComplete }) {
     };
 
     const selectAllGames = () => {
+        if (!importData) return;
         setSelectedGames(importData.games);
     };
 
@@ -291,7 +301,7 @@ function SteamImport({ open, onClose, onImportComplete }) {
                                                     secondary={
                                                         <Box sx={{ display: 'flex', gap: 1, mt: 0.5 }}>
                                                             <Chip size="small" label={game.platform} />
-                                                            {game.playtimeForever > 0 && (
+                                                            {game.playtimeForever !== undefined && game.playtimeForever > 0 && (
                                                                 <Chip 
                                                                     size="small" 
                                                                     label={`${Math.round(game.playtimeForever / 60)}h played`}
