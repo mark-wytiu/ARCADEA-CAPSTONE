@@ -7,7 +7,7 @@ const router = express.Router();
 interface Game {
 	id: string | number;
 	title: string;
-	genre: string;
+	genre?: string;
 	image?: string;
 	releaseDate?: string;
 	price?: string;
