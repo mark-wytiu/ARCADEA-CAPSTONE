@@ -21,7 +21,7 @@ const NAV_ITEMS = [
     { label: 'Add Games', path: '/add-game' },
 ];
 
-function isNavActive(pathname, itemPath) {
+function isNavActive(pathname: string, itemPath: string) {
     if (itemPath === '/') {
         return pathname === '/';
     }
@@ -29,10 +29,10 @@ function isNavActive(pathname, itemPath) {
 }
 
 function Header() {
-    const [anchorElNav, setAnchorElNav] = useState(null);
+    const [anchorElNav, setAnchorElNav] = useState<HTMLElement | null>(null);
     const location = useLocation();
 
-    const handleOpenNavMenu = (event) => {
+    const handleOpenNavMenu = (event: React.MouseEvent<HTMLElement>) => {
         setAnchorElNav(event.currentTarget);
     };
 
@@ -42,7 +42,7 @@ function Header() {
 
     return (
         <AppBar position="fixed" className="header-container">
-            <Container maxWidth="xxl">
+            <Container maxWidth={false}>
                 <Toolbar disableGutters>
                     <Box sx={{ flex: '1 1 0', display: { xs: 'flex', md: 'none' }, alignItems: 'center' }}>
                         <IconButton

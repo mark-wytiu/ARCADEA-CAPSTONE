@@ -11,7 +11,7 @@ test('useGamePagination shows 12 per page', () => {
 });
 
 test('page change scrolls instantly under reduced motion', () => {
-    window.matchMedia = vi.fn(() => ({ matches: true }));
+    window.matchMedia = vi.fn(() => ({ matches: true }) as MediaQueryList);
     window.scrollTo = vi.fn();
     const { result } = renderHook(() => useGamePagination(games), { wrapper: MemoryRouter });
     act(() => result.current.handlePageChange(null, 2));

@@ -1,11 +1,12 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import type { Game } from '../../../types';
 
-const debounce = (func, delay) => {
-    let timeoutId;
-    const debounced = (...args) => {
+const debounce = (func: (value: string) => void, delay: number) => {
+    let timeoutId: ReturnType<typeof setTimeout> | undefined;
+    const debounced = (value: string) => {
         clearTimeout(timeoutId);
-        timeoutId = setTimeout(() => func.apply(null, args), delay);
+        timeoutId = setTimeout(() => func(value), delay);
     };
     debounced.cancel = () => clearTimeout(timeoutId);
     return debounced;
@@ -14,7 +15,7 @@ const debounce = (func, delay) => {
 /**
  * URL-backed filter state and a single derived filtered/sorted list for the home page.
  */
-export function useHomePageFilters(games) {
+export function useHomePageFilters(games: Game[]) {
     const [searchParams, setSearchParams] = useSearchParams();
 
     const [searchTerm, setSearchTerm] = useState(() => searchParams.get('search') || '');
@@ -24,7 +25,7 @@ export function useHomePageFilters(games) {
     const [sortBy, setSortBy] = useState(() => searchParams.get('sortBy') || 'title');
     const [sortOrder, setSortOrder] = useState(() => searchParams.get('sortOrder') || 'asc');
 
-    const updateURLParams = useCallback((updates) => {
+    const updateURLParams = useCallback((updates: Record<string, string | number>) => {
         setSearchParams((prev) => {
             const newSearchParams = new URLSearchParams(prev);
             Object.entries(updates).forEach(([key, value]) => {
@@ -51,7 +52,7 @@ export function useHomePageFilters(games) {
 
     const debouncedUpdateSearch = useMemo(
         () =>
-            debounce((value) => {
+            debounce((value: string) => {
                 setDebouncedSearchTerm(value);
                 updateURLParamsRef.current({ search: value });
             }, 300),
@@ -97,8 +98,8 @@ export function useHomePageFilters(games) {
         }
 
         result.sort((a, b) => {
-            let aValue = a[sortBy] || '';
-            let bValue = b[sortBy] || '';
+            let aValue = a[sortBy as keyof Game] || '';
+            let bValue = b[sortBy as keyof Game] || '';
 
             if (sortBy === 'rating' || sortBy === 'price') {
                 aValue = Number(aValue) || 0;
@@ -115,7 +116,7 @@ export function useHomePageFilters(games) {
     }, [games, debouncedSearchTerm, selectedGenre, selectedPlatform, sortBy, sortOrder]);
 
     const handleSortChange = useCallback(
-        (event) => {
+        (event: { target: { value: string } }) => {
             const newSortBy = event.target.value;
             setSortBy(newSortBy);
             updateURLParams({ sortBy: newSortBy });
@@ -130,7 +131,7 @@ export function useHomePageFilters(games) {
     }, [sortOrder, updateURLParams]);
 
     const handleGenreChange = useCallback(
-        (event) => {
+        (event: { target: { value: string } }) => {
             const newGenre = event.target.value;
             setSelectedGenre(newGenre);
             updateURLParams({ genre: newGenre });
@@ -139,7 +140,7 @@ export function useHomePageFilters(games) {
     );
 
     const handlePlatformChange = useCallback(
-        (event) => {
+        (event: { target: { value: string } }) => {
             const newPlatform = event.target.value;
             setSelectedPlatform(newPlatform);
             updateURLParams({ platform: newPlatform });
@@ -148,7 +149,7 @@ export function useHomePageFilters(games) {
     );
 
     const handleSearchChange = useCallback(
-        (event) => {
+        (event: { target: { value: string } }) => {
             const newSearchTerm = event.target.value;
             setSearchTerm(newSearchTerm);
             debouncedUpdateSearch(newSearchTerm);

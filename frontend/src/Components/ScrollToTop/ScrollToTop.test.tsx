@@ -20,7 +20,7 @@ test('scrolls to top on path change but not on query change', () => {
             <Nav />
         </MemoryRouter>
     );
-    window.scrollTo.mockClear();
+    vi.mocked(window.scrollTo).mockClear();
 
     fireEvent.click(screen.getByText('page 2'));
     expect(window.scrollTo).not.toHaveBeenCalled();

@@ -4,7 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 // 12 fills whole rows at 4, 3, 2 and 1 columns.
 export const GAMES_PER_PAGE = 12;
 
-export const useGamePagination = (filteredGames) => {
+export const useGamePagination = <T>(filteredGames: T[]) => {
     const [searchParams, setSearchParams] = useSearchParams();
     const pageParam = searchParams.get('page');
     const parsedPage = parseInt(pageParam || '1', 10);
@@ -39,7 +39,7 @@ export const useGamePagination = (filteredGames) => {
         [filteredGames, currentPage]
     );
 
-    const handlePageChange = useCallback((event, value) => {
+    const handlePageChange = useCallback((_event: unknown, value: number) => {
         setSearchParams((prev) => {
             const newSearchParams = new URLSearchParams(prev);
             if (value === 1) {

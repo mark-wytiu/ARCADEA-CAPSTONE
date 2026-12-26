@@ -1,6 +1,11 @@
 import { useState } from 'react';
 
-export const useSteamImport = (onImportComplete) => {
+export interface ImportSummary {
+    successCount: number;
+    failureCount: number;
+}
+
+export const useSteamImport = (onImportComplete?: () => void) => {
     const [openSteamImport, setOpenSteamImport] = useState(false);
 
     const handleSteamImportOpen = () => {
@@ -11,7 +16,7 @@ export const useSteamImport = (onImportComplete) => {
         setOpenSteamImport(false);
     };
 
-    const handleSteamImportComplete = async ({ successCount = 0, failureCount = 0 } = {}) => {
+    const handleSteamImportComplete = async ({ successCount = 0, failureCount = 0 }: Partial<ImportSummary> = {}) => {
         console.warn(`Steam import finished: ${successCount} saved, ${failureCount} failed`);
         if (successCount > 0 && onImportComplete) {
             onImportComplete();

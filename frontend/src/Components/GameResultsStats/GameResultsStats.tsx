@@ -2,7 +2,14 @@ import React from 'react';
 import { Box, Typography } from '@mui/material';
 import { SORT_OPTIONS } from '../FilterControls/FilterControls';
 
-const GameResultsStats = ({ shownGamesCount, totalFilteredGames, sortBy, sortOrder }) => {
+interface GameResultsStatsProps {
+    shownGamesCount: number;
+    totalFilteredGames: number;
+    sortBy: string;
+    sortOrder: string;
+}
+
+const GameResultsStats = ({ shownGamesCount, totalFilteredGames, sortBy, sortOrder }: GameResultsStatsProps) => {
     const sortLabel = (SORT_OPTIONS.find(([value]) => value === sortBy)?.[1] ?? sortBy).toLowerCase();
     return (
         <Box

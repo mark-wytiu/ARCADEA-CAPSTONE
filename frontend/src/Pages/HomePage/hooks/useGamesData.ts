@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react';
 import { gameAPI } from '../../../services/api';
+import type { Game } from '../../../types';
 
 export const useGamesData = () => {
-    const [games, setGames] = useState([]);
+    const [games, setGames] = useState<Game[]>([]);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
-    const [genres, setGenres] = useState(['All']);
-    const [platforms, setPlatforms] = useState(['All']);
+    const [error, setError] = useState<string | null>(null);
+    const [genres, setGenres] = useState<string[]>(['All']);
+    const [platforms, setPlatforms] = useState<string[]>(['All']);
 
     const fetchGames = async () => {
         try {
@@ -15,7 +16,7 @@ export const useGamesData = () => {
             setGames(allGames);
 
             // Extract unique genres and platforms
-            const uniqueGenres = ['All', ...new Set(allGames.map(game => game.genre).filter(Boolean))];
+            const uniqueGenres = ['All', ...new Set(allGames.map(game => game.genre).filter((genre): genre is string => Boolean(genre)))];
             // Handle both single platform and platforms array
             const allPlatforms = allGames.flatMap(game => {
                 if (game.platforms) return game.platforms;

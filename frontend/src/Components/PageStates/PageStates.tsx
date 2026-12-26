@@ -43,7 +43,7 @@ export function PageLoading({ minHeight = '50vh', label = 'Loading' }) {
     );
 }
 
-export function PageError({ message, onRetry, retryLabel = 'Retry' }) {
+export function PageError({ message, onRetry, retryLabel = 'Retry' }: { message: string; onRetry?: () => void; retryLabel?: string }) {
     return (
         <Box
             sx={{

@@ -3,11 +3,21 @@ import { Grid, Box, Pagination, Paper, Typography, Button } from '@mui/material'
 import GameCard from '../GameCard/GameCard';
 import GameGridSkeleton from './GameGridSkeleton';
 import { getGameId } from '../../utils/gameId';
+import type { Game } from '../../types';
 
 // Lazy load VirtualizedGameGrid for large lists
 const VirtualizedGameGrid = React.lazy(() => import('../VirtualizedGameGrid/VirtualizedGameGrid'));
 
-const GameGrid = React.memo(({ games, page, totalPages, onPageChange, onClearFilters, useVirtualization = false }) => {
+interface GameGridProps {
+    games: Game[];
+    page: number;
+    totalPages: number;
+    onPageChange: (event: unknown, value: number) => void;
+    onClearFilters: () => void;
+    useVirtualization?: boolean;
+}
+
+const GameGrid = React.memo(({ games, page, totalPages, onPageChange, onClearFilters, useVirtualization = false }: GameGridProps) => {
 
     if (games.length === 0) {
         return (

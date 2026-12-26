@@ -12,11 +12,12 @@ import gameImg from "../../Assets/1784571.png";
 import { gameAPI } from '../../services/api';
 import { getGameImageUrlCandidates } from '../../utils/imageSources';
 import { getGameId } from '../../utils/gameId';
+import type { Game } from '../../types';
 import "./GameCard.scss";
 
-const prefetchedGameIds = new Set();
+const prefetchedGameIds = new Set<string | number>();
 
-const GameCard = React.memo(({ game }) => {
+const GameCard = React.memo(({ game }: { game: Game }) => {
     const gameId = getGameId(game);
     const [imageLoaded, setImageLoaded] = useState(false);
     const imageCandidates = useMemo(

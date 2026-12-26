@@ -1,9 +1,10 @@
 import React, { useMemo, useRef, useState, useEffect } from 'react';
-import { FixedSizeGrid as Grid } from 'react-window';
+import { FixedSizeGrid as Grid, type GridChildComponentProps } from 'react-window';
 import { Box, useTheme, useMediaQuery } from '@mui/material';
 import GameCard from '../GameCard/GameCard';
+import type { Game } from '../../types';
 
-const VirtualizedGridCell = React.memo(({ columnIndex, rowIndex, style, data }) => {
+const VirtualizedGridCell = React.memo(({ columnIndex, rowIndex, style, data }: GridChildComponentProps<{ games: Game[]; columnCount: number }>) => {
     const { games, columnCount } = data;
     const gameIndex = rowIndex * columnCount + columnIndex;
     const game = games[gameIndex];
@@ -23,7 +24,7 @@ const VirtualizedGridCell = React.memo(({ columnIndex, rowIndex, style, data }) 
 
 VirtualizedGridCell.displayName = 'VirtualizedGridCell';
 
-const VirtualizedGameGrid = ({ games, containerHeight = 600 }) => {
+const VirtualizedGameGrid = ({ games, containerHeight = 600 }: { games: Game[]; containerHeight?: number }) => {
     const theme = useTheme();
     const isXs = useMediaQuery(theme.breakpoints.down('sm'));
     const isSm = useMediaQuery(theme.breakpoints.down('md'));
@@ -37,7 +38,7 @@ const VirtualizedGameGrid = ({ games, containerHeight = 600 }) => {
         return 4;
     }, [isXs, isSm, isMd]);
 
-    const containerRef = useRef(null);
+    const containerRef = useRef<HTMLDivElement>(null);
     const [containerWidth, setContainerWidth] = useState(0);
 
     useEffect(() => {

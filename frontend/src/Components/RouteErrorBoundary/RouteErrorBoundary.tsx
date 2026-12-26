@@ -4,21 +4,24 @@ import RefreshIcon from '@mui/icons-material/Refresh';
 import HomeIcon from '@mui/icons-material/Home';
 import { Link as RouterLink } from 'react-router-dom';
 
-export class RouteErrorBoundary extends React.Component {
-    constructor(props) {
+type Props = React.PropsWithChildren<{ routePath: string }>;
+type State = { hasError: boolean; error: Error | null };
+
+export class RouteErrorBoundary extends React.Component<Props, State> {
+    constructor(props: Props) {
         super(props);
         this.state = { hasError: false, error: null };
     }
 
-    static getDerivedStateFromError(error) {
+    static getDerivedStateFromError(error: Error) {
         return { hasError: true, error };
     }
 
-    componentDidCatch(error, errorInfo) {
+    componentDidCatch(error: Error, errorInfo: React.ErrorInfo) {
         console.error('RouteErrorBoundary caught an error:', error, errorInfo);
     }
 
-    componentDidUpdate(prevProps) {
+    componentDidUpdate(prevProps: Props) {
         if (
             prevProps.routePath !== this.props.routePath &&
             this.state.hasError
@@ -79,7 +82,7 @@ export class RouteErrorBoundary extends React.Component {
                                     fontSize: '0.75rem',
                                 }}
                             >
-                                {this.state.error.message}
+                                {this.state.error?.message}
                             </Typography>
                         )}
                         <Stack direction={{ xs: 'column', sm: 'row' }} spacing={2} justifyContent="center">

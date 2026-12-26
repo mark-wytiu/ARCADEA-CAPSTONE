@@ -20,6 +20,7 @@ import FilterListIcon from '@mui/icons-material/FilterList';
 import AddCircleIcon from '@mui/icons-material/AddCircle';
 import CloudDownloadIcon from '@mui/icons-material/CloudDownload';
 import { useNavigate } from 'react-router-dom';
+import type { useHomePageFilters } from '../../Pages/HomePage/hooks/useHomePageFilters';
 import './FilterControls.scss';
 
 // [value, label] for the Sort By select; GameResultsStats reuses the labels.
@@ -29,6 +30,12 @@ export const SORT_OPTIONS = [
     ['rating', 'Rating'],
     ['developer', 'Developer'],
 ];
+
+type FilterControlsProps = ReturnType<typeof useHomePageFilters>['filterControlsProps'] & {
+    genres: string[];
+    platforms: string[];
+    onSteamImportOpen: () => void;
+};
 
 const FilterControls = React.memo(
     ({
@@ -50,7 +57,7 @@ const FilterControls = React.memo(
         handleSearchChange,
         clearFilters,
         updateURLParams,
-    }) => {
+    }: FilterControlsProps) => {
     const navigate = useNavigate();
     const navigateToAddGame = () => {
         navigate('/add-game');
