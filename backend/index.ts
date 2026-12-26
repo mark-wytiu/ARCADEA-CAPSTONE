@@ -1,8 +1,9 @@
-const express = require("express");
+import "dotenv/config";
+import cors from "cors";
+import express from "express";
+import type { NextFunction, Request, Response } from "express";
+import gameRoutes from "./Routes/game.ts";
 const app = express();
-const gameRoutes = require("./Routes/game.js");
-require("dotenv").config();
-const cors = require("cors");
 const PORT = process.env.PORT || 5050;
 
 // Configure CORS for production
@@ -27,7 +28,7 @@ app.get("/health", (req, res) => {
 app.use("/games", gameRoutes);
 
 // Error handling middleware
-app.use((err, req, res, next) => {
+app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {
 	console.error(err.stack);
 	res.status(500).json({ error: "Something went wrong!" });
 });

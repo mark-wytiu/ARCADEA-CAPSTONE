@@ -1,11 +1,26 @@
-const express = require("express");
+import fs from "node:fs";
+import express from "express";
+import uniqid from "uniqid";
+
 const router = express.Router();
-const fs = require("fs");
-const uniqid = require("uniqid");
+
+interface Game {
+	id: string | number;
+	title: string;
+	genre: string;
+	image?: string;
+	releaseDate?: string;
+	price?: string;
+	developer?: string;
+	platforms?: string[];
+	description?: string;
+	publisher?: string;
+	rating?: number;
+}
 
 
-function readGame() {
-	const gameData = fs.readFileSync("./Data/Allgames.json");
+function readGame(): Game[] {
+	const gameData = fs.readFileSync("./Data/Allgames.json", "utf8");
 	const parseData = JSON.parse(gameData);
 	return parseData;
 }
@@ -61,4 +76,4 @@ router.post("/", (req, res) => {
 	res.status(201).json(newGame);
 });
 
-module.exports = router;
+export default router;
