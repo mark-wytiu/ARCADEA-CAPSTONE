@@ -1,10 +1,50 @@
 import apiClient from './api';
+import type { NewGame } from '../types';
+
+export interface SteamGame {
+    appid: number;
+    name: string;
+    img_icon_url: string;
+    playtime_forever?: number;
+    playtime_2weeks?: number;
+}
+
+export interface SteamPlayer {
+    steamid: string;
+    personaname: string;
+    avatarmedium: string;
+    profileurl: string;
+    personastate: number;
+}
+
+export interface ImportedGame extends NewGame {
+    steamAppId: number;
+    playtimeForever?: number;
+    playtime2Weeks: number;
+}
+
+export interface SteamLibrary {
+    playerInfo: SteamPlayer;
+    games: ImportedGame[];
+    totalGames: number;
+    importedGames: number;
+}
+
+interface SteamGameDetails {
+    short_description?: string;
+    detailed_description?: string;
+    genres?: { description: string }[];
+    release_date?: { date: string };
+    developers?: string[];
+    publishers?: string[];
+    price_overview?: { final_formatted: string };
+}
 
 // Steam calls go through our backend's /steam proxy, which adds the API key server-side:
 // a key in the browser bundle is public, and Steam's API does not allow browser (CORS) calls.
 
 // Utility function to resolve Steam ID from vanity URL
-export const resolveVanityURL = async (vanityUrl) => {
+export const resolveVanityURL = async (vanityUrl: string): Promise<string> => {
     try {
         const response = await apiClient.get('/steam/ISteamUser/ResolveVanityURL/v1/', {
             params: {
@@ -25,7 +65,7 @@ export const resolveVanityURL = async (vanityUrl) => {
 };
 
 // Get basic player information
-export const getPlayerSummary = async (steamId) => {
+export const getPlayerSummary = async (steamId: string): Promise<SteamPlayer> => {
     try {
         const response = await apiClient.get('/steam/ISteamUser/GetPlayerSummaries/v2/', {
             params: {
@@ -45,7 +85,7 @@ export const getPlayerSummary = async (steamId) => {
 };
 
 // Get owned games with enhanced information
-export const getOwnedGames = async (steamId) => {
+export const getOwnedGames = async (steamId: string): Promise<SteamGame[]> => {
     try {
         const response = await apiClient.get('/steam/IPlayerService/GetOwnedGames/v1/', {
             params: {
@@ -68,7 +108,7 @@ export const getOwnedGames = async (steamId) => {
 };
 
 // Convert Steam game data to your app's format
-export const convertSteamGameToAppFormat = (steamGame, gameDetails = null) => {
+export const convertSteamGameToAppFormat = (steamGame: SteamGame, gameDetails: SteamGameDetails | null = null): ImportedGame => {
     const baseGame = {
         title: steamGame.name,
         platform: 'PC (Steam)',
@@ -105,7 +145,7 @@ export const convertSteamGameToAppFormat = (steamGame, gameDetails = null) => {
 };
 
 // Demo data for testing without Steam API
-const getDemoSteamData = () => {
+const getDemoSteamData = (): SteamLibrary => {
     const demoPlayerInfo = {
         steamid: '76561198000000000',
         personaname: 'Demo Player',
@@ -158,12 +198,12 @@ const getDemoSteamData = () => {
 };
 
 // Main function to import Steam library
-export const importSteamLibrary = async (steamIdOrVanity) => {
+export const importSteamLibrary = async (steamIdOrVanity: string): Promise<SteamLibrary> => {
     try {
         // Demo mode: sample data without calling Steam
         if (steamIdOrVanity.toLowerCase() === 'demo' || steamIdOrVanity === 'demo_user') {
             console.warn('Running in demo mode - using sample data');
-            return new Promise(resolve => {
+            return new Promise<SteamLibrary>(resolve => {
                 setTimeout(() => {
                     resolve(getDemoSteamData());
                 }, 1500); // Simulate API delay
@@ -185,7 +225,7 @@ export const importSteamLibrary = async (steamIdOrVanity) => {
         
         // Filter out games with very low playtime (likely not actually played)
         const playedGames = ownedGames.filter(game => 
-            game.playtime_forever > 0 || game.name.length > 0
+            (game.playtime_forever ?? 0) > 0 || game.name.length > 0
         );
         
         // Convert to app format
@@ -206,13 +246,13 @@ export const importSteamLibrary = async (steamIdOrVanity) => {
 };
 
 // Validate Steam ID format
-export const isValidSteamId = (steamId) => {
+export const isValidSteamId = (steamId: string): boolean => {
     // Steam ID should be a 17-digit number
     return /^\d{17}$/.test(steamId);
 };
 
 // Extract Steam ID from Steam profile URL
-export const extractSteamIdFromUrl = (url) => {
+export const extractSteamIdFromUrl = (url: string): string | null => {
     const patterns = [
         /steamcommunity\.com\/profiles\/(\d{17})/,
         /steamcommunity\.com\/id\/([a-zA-Z0-9_-]+)/

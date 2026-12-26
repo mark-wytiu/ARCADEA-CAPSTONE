@@ -1,24 +1,29 @@
 import axios from "axios";
+import type { Game, NewGame } from "../types";
 
 const API_BASE_URL = import.meta.env.REACT_APP_API_BASE_URL || 'http://localhost:5050';
 
 // Simple in-memory cache
-const cache = new Map();
+interface CacheItem {
+	data: unknown;
+	timestamp: number;
+}
+const cache = new Map<string, CacheItem>();
 const CACHE_DURATION = 5 * 60 * 1000; // 5 minutes
 
 // Request deduplication - prevent duplicate concurrent requests
-const pendingRequests = new Map();
+const pendingRequests = new Map<string, Promise<any>>();
 
 // Cache helper functions
-const getCacheKey = (url, params) => {
+const getCacheKey = (url: string, params?: Record<string, string>) => {
 	return `${url}?${new URLSearchParams(params || {}).toString()}`;
 };
 
-const isValidCache = (cacheItem) => {
-	return cacheItem && (Date.now() - cacheItem.timestamp) < CACHE_DURATION;
+const isValidCache = (cacheItem: CacheItem | undefined): cacheItem is CacheItem => {
+	return !!cacheItem && (Date.now() - cacheItem.timestamp) < CACHE_DURATION;
 };
 
-const getFromCache = (key) => {
+const getFromCache = (key: string): any => {
 	const cacheItem = cache.get(key);
 	if (isValidCache(cacheItem)) {
 		return cacheItem.data;
@@ -27,7 +32,7 @@ const getFromCache = (key) => {
 	return null;
 };
 
-const setCache = (key, data) => {
+const setCache = (key: string, data: unknown) => {
 	cache.set(key, {
 		data,
 		timestamp: Date.now()
@@ -49,11 +54,11 @@ const canPrefetch = () => {
 	}
 
 	const effectiveType = connection?.effectiveType;
-	return !['slow-2g', '2g'].includes(effectiveType);
+	return !['slow-2g', '2g'].includes(effectiveType ?? '');
 };
 
 // Clear cache utility (useful for cache invalidation)
-export const clearCache = (pattern = null) => {
+export const clearCache = (pattern?: string) => {
 	if (pattern) {
 		for (const key of cache.keys()) {
 			if (key.includes(pattern)) {
@@ -78,7 +83,7 @@ const apiClient = axios.create({
 apiClient.interceptors.request.use(
 	(config) => {
 		// Add timestamp to track request time
-		config.metadata = { startTime: new Date() };
+		config.metadata = { startTime: Date.now() };
 		return config;
 	},
 	(error) => Promise.reject(error)
@@ -89,7 +94,7 @@ apiClient.interceptors.response.use(
 	(response) => {
 		// Log request duration in development (warn is allowed by eslint no-console)
 		if (import.meta.env.DEV && response.config.metadata) {
-			const duration = new Date() - response.config.metadata.startTime;
+			const duration = Date.now() - response.config.metadata.startTime;
 			console.warn(`API Request to ${response.config.url} took ${duration}ms`);
 		}
 		return response;
@@ -103,7 +108,7 @@ apiClient.interceptors.response.use(
 // Game related API calls with caching
 export const gameAPI = {
 	// Get all games (with caching and request deduplication)
-	getAllGames: async (params = {}) => {
+	getAllGames: async (params: Record<string, string> = {}): Promise<Game[]> => {
 		const cacheKey = getCacheKey("/games", params);
 		const cachedData = getFromCache(cacheKey);
 		
@@ -113,7 +118,7 @@ export const gameAPI = {
 
 		// Check if there's already a pending request for this key
 		if (pendingRequests.has(cacheKey)) {
-			return pendingRequests.get(cacheKey);
+			return pendingRequests.get(cacheKey)!;
 		}
 
 		try {
@@ -136,7 +141,7 @@ export const gameAPI = {
 	},
 
 	// Get game by ID (with caching and request deduplication)
-	getGameById: async (gameId) => {
+	getGameById: async (gameId: string | number): Promise<Game> => {
 		const cacheKey = getCacheKey(`/games/${gameId}`);
 		const cachedData = getFromCache(cacheKey);
 		
@@ -146,7 +151,7 @@ export const gameAPI = {
 
 		// Check if there's already a pending request for this key
 		if (pendingRequests.has(cacheKey)) {
-			return pendingRequests.get(cacheKey);
+			return pendingRequests.get(cacheKey)!;
 		}
 
 		try {
@@ -169,7 +174,7 @@ export const gameAPI = {
 	},
 
 	// Add new game (invalidates cache)
-	addGame: async (gameData) => {
+	addGame: async (gameData: NewGame): Promise<Game> => {
 		try {
 			const response = await apiClient.post("/games", gameData);
 			// Invalidate games list cache
@@ -181,7 +186,7 @@ export const gameAPI = {
 	},
 
 	// Prefetch game details only when network/device conditions are favorable.
-	prefetchGameById: async (gameId) => {
+	prefetchGameById: async (gameId?: string | number): Promise<Game | null> => {
 		if (!gameId || !canPrefetch()) {
 			return null;
 		}

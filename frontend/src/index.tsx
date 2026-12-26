@@ -1,17 +1,18 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
+import type { Metric } from 'web-vitals';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 
-const root = ReactDOM.createRoot(document.getElementById('root'));
+const root = ReactDOM.createRoot(document.getElementById('root')!);
 root.render(
   <React.StrictMode>
     <App />
   </React.StrictMode>
 );
 
-function sendWebVital(metric) {
+function sendWebVital(metric: Metric) {
   const logVitals =
     import.meta.env.DEV ||
     import.meta.env.REACT_APP_LOG_WEB_VITALS === 'true';

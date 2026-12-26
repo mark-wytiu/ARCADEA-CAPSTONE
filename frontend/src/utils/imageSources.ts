@@ -10,7 +10,7 @@
 const MODERN_FORMAT_REWRITES = ['avif', 'webp'];
 const RASTER_EXTENSION_REGEX = /^(.*)\.(jpe?g|png)(\?.*)?$/i;
 
-const toModernFormat = (url, extension) => {
+const toModernFormat = (url: string, extension: string): string | null => {
     const match = url.match(RASTER_EXTENSION_REGEX);
     if (!match) {
         return null;
@@ -20,9 +20,9 @@ const toModernFormat = (url, extension) => {
     return `${basePath}.${extension}${query}`;
 };
 
-const isLoopbackUrl = (url) => /localhost|127\.0\.0\.1|\[::1\]/i.test(url);
+const isLoopbackUrl = (url: string) => /localhost|127\.0\.0\.1|\[::1\]/i.test(url);
 
-export const resolveGameImageUrl = (raw) => {
+export const resolveGameImageUrl = (raw: unknown): string => {
     const normalized = typeof raw === 'string' ? raw.trim() : '';
     if (!normalized) {
         return '';
@@ -35,7 +35,7 @@ export const resolveGameImageUrl = (raw) => {
     return `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path}`;
 };
 
-const buildCdnSizedUrl = (absoluteUrl, width) => {
+const buildCdnSizedUrl = (absoluteUrl: string, width: number): string | null => {
     const template = import.meta.env.REACT_APP_IMAGE_CDN_TEMPLATE;
     if (!template || !absoluteUrl || !width) {
         return null;
@@ -48,20 +48,23 @@ const buildCdnSizedUrl = (absoluteUrl, width) => {
         .replace(/\{width\}/g, String(width));
 };
 
-const modernFormatAlternates = (url) => {
+const modernFormatAlternates = (url: string): string[] => {
     if (import.meta.env.REACT_APP_IMAGE_MODERN_FORMATS !== 'true' || !url) {
         return [];
     }
-    return MODERN_FORMAT_REWRITES.map((format) => toModernFormat(url, format)).filter(Boolean);
+    return MODERN_FORMAT_REWRITES.map((format) => toModernFormat(url, format)).filter((u): u is string => u !== null);
 };
 
 /**
  * Ordered list of URLs to try (CDN-optimized first when configured, then direct / fallbacks).
- * @param {string} [rawSource] - value from API
- * @param {string|null} [bundledFallbackUrl] - webpack-resolved static import URL
- * @param {{ cdnWidth?: number }} [options]
+ * @param [rawSource] - value from API
+ * @param [bundledFallbackUrl] - webpack-resolved static import URL
  */
-export const getGameImageUrlCandidates = (rawSource, bundledFallbackUrl, { cdnWidth = 320 } = {}) => {
+export const getGameImageUrlCandidates = (
+    rawSource: unknown,
+    bundledFallbackUrl?: string | null,
+    { cdnWidth = 320 }: { cdnWidth?: number } = {},
+): string[] => {
     const resolved = resolveGameImageUrl(rawSource);
     const fallback = typeof bundledFallbackUrl === 'string' ? bundledFallbackUrl.trim() : '';
     const direct = resolved || fallback;
@@ -69,9 +72,9 @@ export const getGameImageUrlCandidates = (rawSource, bundledFallbackUrl, { cdnWi
         return [];
     }
 
-    const ordered = [];
-    const seen = new Set();
-    const add = (u) => {
+    const ordered: string[] = [];
+    const seen = new Set<string>();
+    const add = (u: string | null) => {
         if (!u || seen.has(u)) {
             return;
         }
