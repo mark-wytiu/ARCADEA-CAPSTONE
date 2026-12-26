@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import { isAxiosError } from 'axios';
 import {
     Dialog,
     DialogTitle,
@@ -120,7 +121,9 @@ function SteamImport({ open, onClose, onImportComplete }: SteamImportProps) {
             setActiveStep(1);
         } catch (error) {
             console.error('Import error:', error);
-            setError('Failed to import Steam library. Please check your Steam ID and make sure your profile is public.');
+            setError(isAxiosError(error) && error.response?.status === 503
+                ? 'Steam import is not set up yet. Add STEAM_API_KEY to the backend .env file, or enter "demo" to try it.'
+                : 'Failed to import Steam library. Please check your Steam ID and make sure your profile is public.');
         } finally {
             setLoading(false);
         }
@@ -298,6 +301,7 @@ function SteamImport({ open, onClose, onImportComplete }: SteamImportProps) {
                                                 </ListItemAvatar>
                                                 <ListItemText
                                                     primary={game.title}
+                                                    secondaryTypographyProps={{ component: 'div' }}
                                                     secondary={
                                                         <Box sx={{ display: 'flex', gap: 1, mt: 0.5 }}>
                                                             <Chip size="small" label={game.platform} />

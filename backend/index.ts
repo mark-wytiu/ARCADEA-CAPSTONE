@@ -3,6 +3,7 @@ import cors from "cors";
 import express from "express";
 import type { NextFunction, Request, Response } from "express";
 import gameRoutes from "./Routes/game.ts";
+import steamRoutes from "./Routes/steam.ts";
 const app = express();
 const PORT = process.env.PORT || 5050;
 
@@ -26,6 +27,7 @@ app.get("/health", (req, res) => {
 // app.use("/static-files", express.static("public"));
 
 app.use("/games", gameRoutes);
+app.use("/steam", steamRoutes);
 
 // Error handling middleware
 app.use((err: Error, _req: Request, res: Response, _next: NextFunction) => {

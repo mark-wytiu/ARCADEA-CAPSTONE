@@ -36,6 +36,8 @@ router.get("/", (_req, res) => {
 			developer: game.developer,
 			platforms: game.platforms,
 			description: game.description,
+			releaseDate: game.releaseDate,
+			rating: game.rating,
 		};
 	});
 	res.json(listOfGames);

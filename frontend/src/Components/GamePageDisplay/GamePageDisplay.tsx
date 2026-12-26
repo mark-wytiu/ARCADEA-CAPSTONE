@@ -33,7 +33,8 @@ function GamePageDisplay ({foundGame}: { foundGame: Game }) {
             height={360}
             loading="eager"
             decoding="async"
-            fetchPriority="high"
+            // React 18 only accepts the lowercase attribute; its types only know the camelCase one.
+            {...{ fetchpriority: 'high' }}
             onError={handleImageError}
         />
     )

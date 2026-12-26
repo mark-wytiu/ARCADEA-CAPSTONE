@@ -41,7 +41,7 @@ export const useGameForm = () => {
             errors.releaseDate = 'Please use YYYY-MM-DD or YYYY format';
         }
 
-        if (formData.price && isNaN(parseFloat(formData.price))) {
+        if (formData.price && !/^\d*\.?\d+$/.test(formData.price.trim())) {
             errors.price = 'Price must be a number';
         }
 

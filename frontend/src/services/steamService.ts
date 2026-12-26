@@ -116,7 +116,9 @@ export const convertSteamGameToAppFormat = (steamGame: SteamGame, gameDetails: S
         rating: steamGame.playtime_forever == null
             ? 3
             : Math.min(5, Math.max(1, Math.round(steamGame.playtime_forever / 600))),
-        image: `https://media.steampowered.com/steamcommunity/public/images/apps/${steamGame.appid}/${steamGame.img_icon_url}.jpg`,
+        image: steamGame.img_icon_url
+            ? `https://media.steampowered.com/steamcommunity/public/images/apps/${steamGame.appid}/${steamGame.img_icon_url}.jpg`
+            : '',
         steamAppId: steamGame.appid,
         playtimeForever: steamGame.playtime_forever,
         playtime2Weeks: steamGame.playtime_2weeks || 0
@@ -177,7 +179,7 @@ const getDemoSteamData = (): SteamLibrary => {
             appid: 271590,
             name: "Grand Theft Auto V",
             playtime_forever: 234,
-            img_icon_url: "cfa928ab25d6b2cdomains/GTA5_icon.jpg"
+            img_icon_url: "" // no known icon hash; the card shows the fallback image
         },
         {
             appid: 1172470,

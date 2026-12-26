@@ -91,7 +91,8 @@ const GameCard = React.memo(({ game }: { game: Game }) => {
                 image={imageSrc}
                 loading="lazy"
                 decoding="async"
-                fetchPriority="low"
+                // React 18 only accepts the lowercase attribute; its types only know the camelCase one.
+                {...{ fetchpriority: 'low' }}
                 onLoad={handleImageLoad}
                 onError={handleImageError}
                 sx={{
