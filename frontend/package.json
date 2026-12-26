@@ -5,7 +5,7 @@
   "sideEffects": [
     "*.css",
     "*.scss",
-    "src/index.jsx"
+    "src/index.tsx"
   ],
   "dependencies": {
     "@emotion/react": "^11.11.4",
