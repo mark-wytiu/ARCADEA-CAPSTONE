@@ -6,7 +6,7 @@ ARCADEA is a game library app designed for passionate gamers who crave variety a
 
 ### Prerequisites
 
--   Node.js (v22.12 or newer)
+-   Node.js (v22.18 or newer)
 -   npm
 -   Git
 
@@ -41,6 +41,13 @@ npm run dev
 -   The frontend will be available at: http://localhost:3001
 -   The backend API will be available at: http://localhost:5050
 
+### Type Checking
+
+```
+npm run typecheck --prefix backend
+npm run typecheck --prefix frontend
+```
+
 ### Deployment
 
 When deploying the frontend to Vercel, set the project's Root Directory to `frontend/`.
@@ -54,6 +61,7 @@ When deploying the frontend to Vercel, set the project's Root Directory to `fron
 
 ## Tech Stack
 
+-   TypeScript
 -   React.js
 -   Material UI
 -   Express.js
