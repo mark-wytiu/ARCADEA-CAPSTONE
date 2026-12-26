@@ -1,13 +1,14 @@
 import { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { gameAPI } from '../../../services/api';
+import type { NewGame } from '../../../types';
 
 // options.onBeforeRedirect runs right before navigate after a successful add (e.g. reset form).
-export const useGameSubmission = (options = {}) => {
+export const useGameSubmission = (options: { onBeforeRedirect?: () => void } = {}) => {
     const { onBeforeRedirect } = options;
     const navigate = useNavigate();
     const [loading, setLoading] = useState(false);
-    const [error, setError] = useState(null);
+    const [error, setError] = useState<string | null>(null);
     const [success, setSuccess] = useState(false);
     const mountedRef = useRef(false);
 
@@ -18,7 +19,7 @@ export const useGameSubmission = (options = {}) => {
         };
     }, []);
 
-    const submitGame = async (gameData) => {
+    const submitGame = async (gameData: NewGame) => {
         try {
             setLoading(true);
             setError(null);

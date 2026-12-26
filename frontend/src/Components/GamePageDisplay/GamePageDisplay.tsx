@@ -2,10 +2,11 @@ import "./GamePageDisplay.scss"
 import { useMemo, useState, useEffect } from 'react';
 import gameImg from "../../Assets/1784571.png";
 import { getGameImageUrlCandidates } from '../../utils/imageSources';
+import type { Game } from '../../types';
 
 
 
-function GamePageDisplay ({foundGame}) {
+function GamePageDisplay ({foundGame}: { foundGame: Game }) {
     const imageCandidates = useMemo(
         () => getGameImageUrlCandidates(foundGame?.image, gameImg, { cdnWidth: 640 }),
         [foundGame?.image]

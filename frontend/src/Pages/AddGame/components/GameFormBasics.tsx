@@ -8,8 +8,17 @@ import {
     InputLabel,
     FormHelperText
 } from '@mui/material';
+import type { FormChangeEvent, GameFormData, GameFormErrors } from '../hooks/useGameForm';
 
-const GameFormBasics = ({ formData, formErrors, handleChange, genres, platforms }) => {
+type Props = {
+    formData: GameFormData;
+    formErrors: GameFormErrors;
+    handleChange: (e: FormChangeEvent) => void;
+    genres: string[];
+    platforms: string[];
+};
+
+const GameFormBasics = ({ formData, formErrors, handleChange, genres, platforms }: Props) => {
     return (
         <>
             <Grid item xs={12}>

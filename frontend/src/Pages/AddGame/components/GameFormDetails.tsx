@@ -5,8 +5,16 @@ import {
     Typography,
     Rating
 } from '@mui/material';
+import type { FormChangeEvent, GameFormData, GameFormErrors } from '../hooks/useGameForm';
 
-const GameFormDetails = ({ formData, formErrors, handleChange, handleRatingChange }) => {
+type Props = {
+    formData: GameFormData;
+    formErrors: GameFormErrors;
+    handleChange: (e: FormChangeEvent) => void;
+    handleRatingChange: (newValue: number | null) => void;
+};
+
+const GameFormDetails = ({ formData, formErrors, handleChange, handleRatingChange }: Props) => {
     return (
         <>
             <Grid item xs={12} sm={6}>

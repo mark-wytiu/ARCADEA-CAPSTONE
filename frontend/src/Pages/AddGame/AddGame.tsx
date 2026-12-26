@@ -1,4 +1,5 @@
 import "./AddGame.scss";
+import type { FormEvent } from 'react';
 import {
     Box,
     Typography,
@@ -33,7 +34,7 @@ const FormTitle = styled(Typography)(({ theme }) => ({
     color: theme.palette.primary.main,
     fontWeight: 600,
     textAlign: 'center',
-}));
+})) as typeof Typography;
 
 function AddGame() {
     const {
@@ -54,7 +55,7 @@ function AddGame() {
         resetStatus
     } = useGameSubmission({ onBeforeRedirect: resetForm });
 
-    const handleSubmit = async (event) => {
+    const handleSubmit = async (event: FormEvent) => {
         event.preventDefault();
 
         if (!validateForm()) {

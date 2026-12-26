@@ -3,8 +3,14 @@ import {
     Grid,
     TextField
 } from '@mui/material';
+import type { FormChangeEvent, GameFormData } from '../hooks/useGameForm';
 
-const GameFormDescription = ({ formData, handleChange }) => {
+type Props = {
+    formData: GameFormData;
+    handleChange: (e: FormChangeEvent) => void;
+};
+
+const GameFormDescription = ({ formData, handleChange }: Props) => {
     return (
         <>
             <Grid item xs={12}>

@@ -8,8 +8,9 @@ import { gameAPI } from "../../services/api";
 import "./GamePage.scss";
 import { PageLoading, PageError } from '../../Components/PageStates/PageStates';
 import { getGameId } from '../../utils/gameId';
+import type { Game } from '../../types';
 
-function isRenderableGameRecord(data) {
+function isRenderableGameRecord(data: unknown): data is Game {
     if (!data || typeof data !== 'object') {
         return false;
     }
@@ -19,21 +20,21 @@ function isRenderableGameRecord(data) {
     if (getGameId(data)) {
         return true;
     }
-    return typeof data.title === 'string' && data.title.trim().length > 0;
+    return 'title' in data && typeof data.title === 'string' && data.title.trim().length > 0;
 }
 
 function GamePage() {
-    const { id } = useParams();
-    const [selectedGame, setSelectedGame] = useState(null);
+    const { id } = useParams<{ id: string }>();
+    const [selectedGame, setSelectedGame] = useState<Game | null>(null);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState(null);
+    const [error, setError] = useState<string | null>(null);
     const [notFound, setNotFound] = useState(false);
 
     const fetchGameData = useCallback(async () => {
         try {
             setLoading(true);
             setNotFound(false);
-            const gameData = await gameAPI.getGameById(id);
+            const gameData = await gameAPI.getGameById(id!);
             if (!isRenderableGameRecord(gameData)) {
                 setSelectedGame(null);
                 setNotFound(true);

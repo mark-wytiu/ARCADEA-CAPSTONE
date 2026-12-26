@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import type { NewGame } from '../../../types';
 
 const initialFormData = {
     title: '',
@@ -13,12 +14,17 @@ const initialFormData = {
     price: '',
 };
 
+// MUI sends null when the star rating is cleared
+export type GameFormData = Omit<typeof initialFormData, 'rating'> & { rating: number | null };
+export type GameFormErrors = Partial<Record<keyof GameFormData, string | null>>;
+export type FormChangeEvent = { target: { name: string; value: string } };
+
 export const useGameForm = () => {
-    const [formData, setFormData] = useState(initialFormData);
-    const [formErrors, setFormErrors] = useState({});
+    const [formData, setFormData] = useState<GameFormData>(initialFormData);
+    const [formErrors, setFormErrors] = useState<GameFormErrors>({});
 
     const validateForm = () => {
-        const errors = {};
+        const errors: GameFormErrors = {};
 
         if (!formData.title.trim()) {
             errors.title = 'Title is required';
@@ -43,7 +49,7 @@ export const useGameForm = () => {
         return Object.keys(errors).length === 0;
     };
 
-    const handleChange = (e) => {
+    const handleChange = (e: FormChangeEvent) => {
         const { name, value } = e.target;
         setFormData(prevData => ({
             ...prevData,
@@ -51,7 +57,7 @@ export const useGameForm = () => {
         }));
 
         // Clear error when field is edited
-        if (formErrors[name]) {
+        if (formErrors[name as keyof GameFormData]) {
             setFormErrors(prev => ({
                 ...prev,
                 [name]: null
@@ -59,7 +65,7 @@ export const useGameForm = () => {
         }
     };
 
-    const handleRatingChange = (newValue) => {
+    const handleRatingChange = (newValue: number | null) => {
         setFormData(prevData => ({
             ...prevData,
             rating: newValue
@@ -71,7 +77,7 @@ export const useGameForm = () => {
         setFormErrors({});
     };
 
-    const getFormattedData = () => {
+    const getFormattedData = (): NewGame => {
         return {
             ...formData,
             rating: Number(formData.rating),

@@ -7,7 +7,7 @@ import {
 } from '@mui/material';
 import { useNavigate } from 'react-router-dom';
 
-const FormActions = ({ loading }) => {
+const FormActions = ({ loading }: { loading: boolean }) => {
     const navigate = useNavigate();
 
     const handleCancel = () => {
