@@ -1,0 +1,32 @@
+@import '@/styles/theme/index';
+
+.footer {
+    width: 100%;
+    padding: spacing(2.5) spacing(2);
+    background: $surface-panel-bg-solid;
+    border-top: 1px solid $surface-panel-border-strong;
+    color: $text-tertiary;
+    font-size: 0.875rem;
+}
+
+.footer-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: spacing(1) spacing(2);
+}
+
+.footer-link {
+    color: $text-tertiary;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+        color: $brand-primary;
+    }
+}

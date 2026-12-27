@@ -56,9 +56,11 @@ The key stays on the server and is never sent to the browser.
 
 ```
 frontend/src/
-  Pages/        Home, game details, add game
-  Components/   Cards, filters, Steam import and other UI
+  pages/        One folder per page, with its own components and hooks
+  components/   UI shared across the app
   services/     API and Steam calls
+  styles/       Theme and global styles
+  utils/        Small helpers
 backend/
   Routes/       Game and Steam endpoints
   Data/         The saved library

@@ -8,7 +8,7 @@ This guide documents the ARCADEA design system, including color palettes, typogr
 ```
 src/styles/
 ├── theme/
-│   ├── _colors.scss      # All color variables
+│   ├── _tokens.scss      # All color and size variables
 │   ├── _mixins.scss      # Reusable style mixins
 │   └── _index.scss       # Main theme entry point
 ├── global.scss           # Global styles and utilities
