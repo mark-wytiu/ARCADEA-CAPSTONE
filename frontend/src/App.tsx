@@ -3,17 +3,17 @@ import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { Box } from '@mui/material';
 import { ThemeProvider, createTheme } from '@mui/material/styles';
 import "./App.scss";
-import Header from "./Components/Header/Header";
-import Footer from "./Components/Footer/Footer";
-import { RouteErrorBoundary } from "./Components/RouteErrorBoundary/RouteErrorBoundary";
-import { PageLoading } from "./Components/PageStates/PageStates";
-import ScrollToTop from "./Components/ScrollToTop/ScrollToTop";
+import Header from "./components/Header/Header";
+import Footer from "./components/Footer/Footer";
+import { RouteErrorBoundary } from "./components/RouteErrorBoundary/RouteErrorBoundary";
+import { PageLoading } from "./components/PageStates/PageStates";
+import ScrollToTop from "./components/ScrollToTop/ScrollToTop";
 
 // Lazy load components
-const HomePage = React.lazy(() => import("./Pages/HomePage/HomePage"));
-const GamePage = React.lazy(() => import("./Pages/GamePage/GamePage"));
-const AddGame = React.lazy(() => import("./Pages/AddGame/AddGame"));
-const NotFoundPage = React.lazy(() => import("./Pages/NotFoundPage/NotFoundPage"));
+const HomePage = React.lazy(() => import("./pages/HomePage/HomePage"));
+const GamePage = React.lazy(() => import("./pages/GamePage/GamePage"));
+const AddGame = React.lazy(() => import("./pages/AddGame/AddGame"));
+const NotFoundPage = React.lazy(() => import("./pages/NotFoundPage/NotFoundPage"));
 
 // Single source of colors for MUI components; values mirror styles/theme/_tokens.scss.
 const theme = createTheme({

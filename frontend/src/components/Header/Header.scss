@@ -1,0 +1,66 @@
+@import '@/styles/theme/index';
+
+.header-container {
+  @include app-surface-chrome;
+  // Default MUI `AppBar` primary color wins without `!important`
+  background-color: $surface-panel-bg-solid !important;
+  box-shadow: 0 4px 12px $shadow-primary, 0 0 18px rgba($brand-secondary-dark, 0.12) !important;
+  border-bottom: 1px solid $surface-panel-border;
+  transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  z-index: 1100 !important;
+
+  .MuiAppBar-root {
+    background-color: transparent !important;
+    background-image: none !important;
+    color: $text-primary !important;
+    box-shadow: none !important;
+  }
+
+  .MuiToolbar-root {
+    padding: 0.5rem 1rem;
+    background-color: transparent !important;
+  }
+
+  .MuiContainer-root {
+    background-color: transparent !important;
+  }
+}
+
+.cap-logo {
+  height: 50px;
+  filter: drop-shadow(0 0 10px $color-glow-primary);
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: scale(1.05);
+  }
+}
+
+.nav-button {
+  color: $text-primary !important;
+  font-weight: 600 !important;
+  text-transform: none !important;
+  margin: 0 0.5rem !important;
+  border-radius: $radius-md !important;
+  transition: all 0.3s ease !important;
+  
+  &:hover {
+    background-color: $bg-tertiary !important;
+    color: $accent-purple !important;
+    transform: translateY(-2px);
+  }
+  
+  &.active {
+    background: $gradient-accent !important;
+    color: $neutral-900 !important; // white on the cyan end is ~1.8:1
+    @include neon-glow($accent-purple);
+  }
+}
+
+.header-title {
+  @include gradient-text;
+  font-weight: 700;
+  font-size: 1.5rem;
+  margin-left: 1rem;
+  text-shadow: 0 0 10px $color-glow-primary;
+}

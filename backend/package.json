@@ -2,15 +2,15 @@
 	"name": "mark-wytiu-capstone-backend",
 	"version": "1.0.0",
 	"description": "ARCADEA",
-	"main": "index.ts",
+	"main": "src/index.ts",
 	"type": "module",
 	"engines": {
 		"node": ">=22.18"
 	},
 	"scripts": {
 		"test": "node --test",
-		"start": "node index.ts",
-		"dev": "node --watch index.ts",
+		"start": "node src/index.ts",
+		"dev": "node --watch src/index.ts",
 		"typecheck": "tsc"
 	},
 	"keywords": [],
