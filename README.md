@@ -83,7 +83,7 @@ Optional frontend settings are listed in [`frontend/.env.example`](frontend/.env
 ### Deployment
 
 - **Frontend:** on Vercel, set the Root Directory to `frontend/` and `REACT_APP_API_BASE_URL` to your backend's address.
-- **Backend:** use any Node 22.18+ host with `npm start`. Set `FRONTEND_URL` to your site's address, plus `STEAM_API_KEY` for Steam imports. Games are saved to a file, so the host needs permanent disk storage or new games will be lost on a restart.
+- **Backend:** use any Node 22.18+ host with `npm start`. Set `FRONTEND_URL` to your site's address, plus `STEAM_API_KEY` for Steam imports. Games are saved to `backend/data/games.json`, so the host needs permanent disk storage there or new games will be lost on a restart.
 
 ## Ideas for later
 
