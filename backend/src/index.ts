@@ -2,8 +2,8 @@ import "dotenv/config";
 import cors from "cors";
 import express from "express";
 import type { NextFunction, Request, Response } from "express";
-import gameRoutes from "./Routes/game.ts";
-import steamRoutes from "./Routes/steam.ts";
+import gameRoutes from "./routes/games.ts";
+import steamRoutes from "./routes/steam.ts";
 const app = express();
 const PORT = process.env.PORT || 5050;
 

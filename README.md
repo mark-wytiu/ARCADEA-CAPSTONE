@@ -62,7 +62,7 @@ frontend/src/
   styles/       Theme and global styles
   utils/        Small helpers
 backend/
-  Routes/       Game and Steam endpoints
+  src/          Server and its game and Steam routes
   Data/         The saved library
 ```
 
