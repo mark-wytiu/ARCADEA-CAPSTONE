@@ -1,82 +1,95 @@
-# ARCADEA - Game Library App
+# 🕹️ Arcadea
 
-ARCADEA is a game library app designed for passionate gamers who crave variety and organization.
+**Your whole game library in one place, whichever platform you bought it on.**
 
-## Getting Started
+Games end up scattered across Steam, PlayStation, Switch and a shelf of old discs. Arcadea puts them in one searchable library, so you can see what you own and pick what to play tonight.
 
-### Prerequisites
+![The Arcadea library, showing game covers with search, genre, platform and sort controls](docs/images/library.jpg)
 
--   Node.js (v22.18 or newer)
--   npm
--   Git
+## What you can do
 
-### Installation and Setup
+- **Find a game fast.** Search by title, developer or description, and filter by genre or platform.
+- **Sort your way.** Order by title, release date, rating or developer, in either direction.
+- **Share a view.** Filters, sorting and page number live in the URL, so any view can be bookmarked or sent to a friend.
+- **Import from Steam.** Enter your Steam ID or custom URL name and choose which games to bring in. Ratings are estimated from your playtime.
+- **Add anything else by hand.** Console games, retro games, whatever Steam doesn't know about.
+- **Use it on your phone.** The layout adapts to small screens.
 
-1. Clone this repository:
+| Game details | Steam import | On a phone |
+| :---: | :---: | :---: |
+| <img src="docs/images/game.jpg" alt="Game page for Breath of the Wild with cover, platforms, price and description" width="380"> | <img src="docs/images/steam-import.jpg" alt="Steam import dialog with five games selected" width="320"> | <img src="docs/images/phone.jpg" alt="Arcadea library on a phone" width="140"> |
 
-```
+## Run it locally
+
+You need [Node.js](https://nodejs.org) 22.18 or newer.
+
+```bash
 git clone https://github.com/mark-wytiu/ARCADEA-CAPSTONE.git
 cd ARCADEA-CAPSTONE
-```
-
-2. Install dependencies for the root, backend and frontend:
-
-```
 npm run install:all
-```
-
-3. Create the env files:
-
-```
-cp backend/.env.example backend/.env
-cp frontend/.env.example frontend/.env.local
-```
-
-### Running the Application
-
-```
 npm run dev
 ```
 
--   The frontend will be available at: http://localhost:3001
--   The backend API will be available at: http://localhost:5050
+Open http://localhost:3001. The library comes with 42 games, so there's something to browse right away.
 
-### Type Checking
+### Import your Steam library
+
+To see how it works without a key, click **Steam** and enter `demo` as the Steam ID.
+
+For your own games:
+
+1. Get a free key from [Steam](https://steamcommunity.com/dev/apikey).
+2. Run `cp backend/.env.example backend/.env`, then set `STEAM_API_KEY` in the new file.
+3. Set your Steam profile and game details to public.
+4. Restart the app and enter your Steam ID.
+
+The key stays on the server and is never sent to the browser.
+
+## Built with
+
+| | |
+| --- | --- |
+| **Frontend** | React 18, TypeScript, Material UI, Sass, Vite |
+| **Backend** | Node.js, Express, TypeScript |
+| **Storage** | A JSON file, so there's no database to set up |
+| **Tests** | Vitest, Testing Library and Node's test runner |
 
 ```
-npm run typecheck --prefix backend
-npm run typecheck --prefix frontend
+frontend/src/
+  Pages/        Home, game details, add game
+  Components/   Cards, filters, Steam import and other UI
+  services/     API and Steam calls
+backend/
+  Routes/       Game and Steam endpoints
+  Data/         The saved library
 ```
+
+The API is described in the [backend README](backend/README.md).
+
+## Development
+
+Run these inside `frontend/` or `backend/`:
+
+| Command | What it does |
+| --- | --- |
+| `npm test` | Runs the tests |
+| `npm run typecheck` | Checks the types |
+| `npm run build` | Builds for production (frontend only) |
+
+Optional frontend settings are listed in [`frontend/.env.example`](frontend/.env.example).
 
 ### Deployment
 
-When deploying the frontend to Vercel, set the project's Root Directory to `frontend/`.
+- **Frontend:** on Vercel, set the Root Directory to `frontend/` and `REACT_APP_API_BASE_URL` to your backend's address.
+- **Backend:** use any Node 22.18+ host with `npm start`. Set `FRONTEND_URL` to your site's address, plus `STEAM_API_KEY` for Steam imports. Games are saved to a file, so the host needs permanent disk storage or new games will be lost on a restart.
 
-## Features
+## Ideas for later
 
--   Browse and search for games
--   View game details
--   Add new games to the library
--   Modern, responsive user interface
+- Personal notes on each game
+- A "what should I play?" picker based on mood and free time
+- Achievements and playtime stats
+- User accounts
 
-## Tech Stack
+## Author
 
--   TypeScript
--   React.js
--   Material UI
--   Express.js
--   JSON file storage
--   Axios
-
-## Project Structure
-
--   `/frontend/src/components`: React components
--   `/frontend/src/pages`: Page components
--   `/frontend/src/services`: API service layer
--   `/frontend/src/assets`: Static assets (images, styles)
--   `/backend/Routes`: Express routes
--   `/backend/Data`: JSON data files
-
-## Contact
-
-Mark Wytiu - [GitHub](https://github.com/mark-wytiu)
+Made by [Mark Wytiu](https://github.com/mark-wytiu) as a capstone project.
