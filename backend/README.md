@@ -33,4 +33,4 @@ curl -X POST http://localhost:5050/games \
 
 You can also send `developer`, `publisher`, `description`, `image` and `rating`. Fields aren't validated yet.
 
-Games are saved in `Data/Allgames.json`.
+Games are saved in `data/games.json`.

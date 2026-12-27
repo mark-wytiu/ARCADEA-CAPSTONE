@@ -63,7 +63,7 @@ frontend/src/
   utils/        Small helpers
 backend/
   src/          Server and its game and Steam routes
-  Data/         The saved library
+  data/         The saved library
 ```
 
 The API is described in the [backend README](backend/README.md).

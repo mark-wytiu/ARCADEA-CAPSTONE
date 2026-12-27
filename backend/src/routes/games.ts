@@ -20,7 +20,7 @@ interface Game {
 
 
 function readGame(): Game[] {
-	const gameData = fs.readFileSync("./Data/Allgames.json", "utf8");
+	const gameData = fs.readFileSync("./data/games.json", "utf8");
 	const parseData = JSON.parse(gameData);
 	return parseData;
 }
@@ -73,7 +73,7 @@ router.post("/", (req, res) => {
 
 	const postGame = readGame();
 	postGame.push(newGame);
-	fs.writeFileSync("./Data/Allgames.json", JSON.stringify(postGame));
+	fs.writeFileSync("./data/games.json", JSON.stringify(postGame));
 
 	res.status(201).json(newGame);
 });
